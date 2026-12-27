@@ -9,7 +9,7 @@
 - Movimentos: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Conversão para BVH de Bruce Hahne (cgspeed). Os dados podem ser usados e modificados, mas não revendidos em si, nem convertidos.
 
 ## Desenhos e modelos
-Animais, plantas, cenário, peças, ícones e texturas foram feitos para este jogo.
+Animais, plantas, cenário, peças, ícones e texturas foram feitos para este jogo. A arte do ícone foi enviada pelo dono do projeto.
 
 ## Sons
 As gravações marcadas como CC BY 4.0 exigem crédito (https://creativecommons.org/licenses/by/4.0/). Todas foram alteradas: corte, filtro, volume e mistura. As marcadas com "sim" em "Refeita" vieram em versão refeita pelo projeto earshot, © 2026 Leon Lin, licença MIT, e pelo pacote @storytype/sounds-earshot, © Sidarta Veloso, licença MIT. Texto em `licencas/MIT-earshot.txt`.
