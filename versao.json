@@ -1,8 +1,7 @@
 {
- "v": 28,
+ "v": 29,
  "n": [
-  "Modo god, para testar: ligue na Mochila e tudo fica infinito e sem espera. A sua partida fica guardada para você voltar a ela.",
-  "No modo god: pegue qualquer item, vá na hora a qualquer lugar do mapa, mude a hora e o tempo, suba de nível e traga animais.",
-  "Camas novas: o corpo deita reto no colchão, com travesseiro e manta."
+  "Corrida corrigida: ao soltar o círculo de andar, ou tocar nele de novo, você para.",
+  "Voo corrigido: montado no pteranodonte ou no quetzalcoatlus, toque em Subir e ele levanta voo."
  ]
 }
