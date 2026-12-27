@@ -1,9 +1,9 @@
 {
- "v": 30,
+ "v": 31,
  "n": [
-  "Tela de jogo nova: painel pequeno no canto, botões mais claros e Interagir separado do botão de bater.",
-  "Mochila sem repetição: ficam Mochila, Fabricar, Construir e Opções. Nível, mapa, diário e Dinopédia abrem pelo botão de cada um na tela.",
-  "Seus animais e as ordens agora ficam na Dinopédia, na pata, em Seus.",
-  "Em Opções, você escolhe a opacidade dos botões da tela."
+  "Os botões e avisos ganharam lugar fixo na tela, com nome legível, e um não cobre mais o outro.",
+  "Voo com um botão só: montado, toque em Voar. Olhe para cima e empurre o direcional para subir; olhe para baixo para descer.",
+  "Solte o direcional e ele para no ar. Desça até o chão e ele pousa sozinho.",
+  "O voo normal ficou mais rápido no pteranodonte e no quetzalcoatlus."
  ]
 }
