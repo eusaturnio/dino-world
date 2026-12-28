@@ -1,7 +1,8 @@
 {
- "v": 36,
+ "v": 37,
  "n": [
-  "Dentro de casa o jogo ficou mais leve, com o mesmo desenho.",
-  "Em celular pequeno, o botão Ver peça aparece inteiro, logo abaixo do nome."
+  "A mochila tem busca: escreva parte do nome e o item aparece.",
+  "Na mochila, dois toques rápidos em um item o põem na barra de seis.",
+  "Dois toques em um item da barra o tiram de lá. Ele continua na mochila e não volta sozinho para a barra."
  ]
 }
