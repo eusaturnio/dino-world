@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Dino World</title>
-<meta name="dw-versao" content="39">
+<meta name="dw-versao" content="40">
 <script>/* fora do Claude: se versao.json, pedido sem cache, já diz uma versão maior que a desta página guardada, troca pela nova antes de abrir o jogo. A partida fica no navegador, não na página */
 if(!self.claude&&/^https?:/.test(location.href))fetch('versao.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():0}).then(function(d){var m=+document.querySelector('meta[name=dw-versao]').content,j=+(location.search.match(/[?&]v=(\d+)/)||[])[1]||0;if(d&&d.v>m&&j!==d.v)location.replace(location.pathname+'?v='+d.v)}).catch(function(){})</script>
 <link rel="icon" type="image/png" sizes="48x48" href="./icones/aba-48.png"><link rel="icon" type="image/png" sizes="192x192" href="./icones/icone-192.png"><link rel="apple-touch-icon" sizes="180x180" href="./icones/icone-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Dino World">
@@ -350,7 +350,7 @@ Object.assign(I,{
 let ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24">${I[n]||I.x}</svg>`,LVC=['#777','#5e9f4e','#a3a63a','#e0a02c','#dd6b2a','#c5322b'],LVN=['','Manso','Cauteloso','Perigoso','Muito perigoso','Perigo extremo'],lvb=n=>`<b class="lv" style="background:${LVC[n]}">${n}</b>`;
 
 
-const VER='Versão 39, de 28 de dezembro';
+const VER='Versão 40, de 28 de dezembro';
 
 const IT={ 
  madeira:{n:'Madeira',i:'madeira',w:.5,c:'#b98a58'},pedra:{n:'Pedra',i:'pedra',w:.7,c:'#a9a6b0'},silex:{n:'Sílex',i:'silex',w:.2,c:'#8fa0b8'},fibra:{n:'Fibra',i:'fibra',w:.05,c:'#a5b85a'},couro:{n:'Couro',i:'couro',w:.3,c:'#b0703c'},osso:{n:'Osso',i:'osso',w:.3,c:'#efe2c2'},semente:{n:'Sementes',i:'semente',w:.02,c:'#d9a94a',d:'Plante em um canteiro.'},esterco:{n:'Esterco',i:'esterco',w:.4,c:'#7d5a3c',d:'Aduba o canteiro: a colheita vem mais rápida.'},
@@ -387,14 +387,14 @@ const DIF={facil:{n:'Fácil',d:'Dicas na tela, fome devagar e predadores mais ca
  const XPL=l=>l>=100?Infinity:l<=8?Math.round(55+42*l*Math.pow(1.12,l)):887+45*(l-8);
 
 const PH=[{n:'Náufragos',d:'Seu barco naufragou. Junte recursos e sobreviva à primeira noite.',g:[['beber','Beba água do lago, do rio ou de um coletor',1],['fruta','Colha 6 frutas nas moitas vermelhas',6],['madeira','Junte 8 madeiras',8],['f_machado','Fabrique um machado',1],['c_fogueira','Construa uma fogueira',1],['c_cama','Construa uma cama',1],['noite','Passe a primeira noite',1]]},
- {n:'Acampamento',d:'Monte sua base: abrigo, horta, comida e o primeiro animal.',g:[['casa','Faça um abrigo: piso, paredes e telhado',1],['colheita','Plante em um canteiro e colha',1],['doma','Dome seu primeiro animal',1],['cozinhar','Asse 3 comidas na fogueira',3]]},
+ {n:'Acampamento',d:'Monte sua base: abrigo, horta, comida e o primeiro animal.',g:[['casa','Faça um abrigo: piso, paredes e telhado',1],['colheita','Plante em um canteiro e colha',1],['doma','Dome um animal: faça dormir e alimente',1],['cozinhar','Asse 3 comidas na fogueira',3]]},
  {n:'Exploradores',d:'Explore a ilha e descubra quem viveu aqui antes de você.',g:[['montar','Coloque uma sela e monte',1],['cidade','Encontre a cidade abandonada',1],['pista','Leia 5 pistas de quem viveu ali',5],['regiao','Conheça 5 regiões da ilha',5],['nivel8','Chegue ao nível 8',1]]},
  {n:'Donos da ilha',d:'Amplie sua base e enfrente os maiores desafios da ilha.',g:[['tempestade','Sobreviva a uma tempestade',1],['base','Tenha 25 peças na base',25],['domados','Tenha 4 animais domados',4],['gigante','Vença ou dome um animal de perigo 5',1],['nivel15','Chegue ao nível 15',1]]}];
-const NOTES=[['Placa da entrada','“Vila Boa Maré. 412 moradores.” Alguém riscou o número e escreveu à mão: “39”.'],['Caderno molhado','“Dia 9 sem barco de abastecimento. O rádio só chia. Hoje os animais grandes desceram a serra, e ninguém sabe por quê.”'],['Bilhete na escola','“Turma, a aula agora é aprender quem é manso e quem não é. Quem foge fácil é 1. Quem engole a gente é 5.”'],['Parede pintada','Um desenho infantil: uma pessoa dando frutas a um animal amarelo de crista comprida. Embaixo: “ele voltou!”'],['Diário da veterinária','“Não é força, é paciência. Agache, guarde a arma e ofereça a comida certa. O amarelo me deixou subir no terceiro dia.”'],['Mapa rabiscado','O campo dourado está cercado de vermelho. Ao lado: “o rei mora aqui. Só passamos quando ele está comendo.”'],['Fita da antena','“...se alguém ouvir isto: fomos para o outro lado da serra. A ilha dá tudo de que a gente precisa. Ninguém quer mais voltar.”']];
+const NOTES=[['Placa da entrada','“Vila Boa Maré. 412 moradores.” Alguém riscou o número e escreveu à mão: “39”.'],['Caderno molhado','“Dia 9 sem barco de abastecimento. O rádio só chia. Hoje os animais grandes desceram a serra, e ninguém sabe por quê.”'],['Bilhete na escola','“Turma, a aula agora é aprender quem é manso e quem não é. Quem foge fácil é 1. Quem engole a gente é 5.”'],['Parede pintada','Um desenho infantil: uma pessoa dando frutas a um animal amarelo de crista comprida. Embaixo: “ele voltou!”'],['Diário da veterinária','“Não é força, é paciência. Primeiro o sono, depois a comida certa. Acordado, nenhum deles come da minha mão. O amarelo me deixou subir no terceiro dia.”'],['Mapa rabiscado','O campo dourado está cercado de vermelho. Ao lado: “o rei mora aqui. Só passamos quando ele está comendo.”'],['Fita da antena','“...se alguém ouvir isto: fomos para o outro lado da serra. A ilha dá tudo de que a gente precisa. Ninguém quer mais voltar.”']];
 const FALA={raptor:['Utahraptores caçam por aqui. Acenda uma tocha ou uma fogueira para afastá-los.'],rex:['Há um tiranossauro por perto. Afaste-se agachado e esconda-se no mato alto.'],snake:['Há uma cobra gigante por perto. Recue e mantenha distância.'],croc:['Há um crocodilo gigante por perto. Afaste-se da margem.'],tri:['Há um triceratops por perto. Ele investe se for cercado: dê espaço.']};
 
 
-const NOV=['No celular, o jogo agora é só na horizontal. Em pé, ele para e pede para virar.','A missão foi para o lado dos círculos. Pata com número vermelho: um animal seu está com pouca vida.','Ao bater, os pés ficam firmes no chão e os joelhos dobram do jeito certo.','Na Dinopédia, o corpo de um animal não aparece mais na ficha de outro, e o fundo voltou ao de antes.'];
+const NOV=['Selvagem só come dormindo. O dodô e outros pequenos caem no soco, mas insistir mata. Os maiores dormem com dardo ou flecha calmante.','Cada comida enche conforme o que é: fruta sustenta pouco, carne assada sustenta bem. A saciedade aparece na mochila.','Fruta demais dá dor de barriga. Carne crua e comida estragada adoecem. Descanso e ervas ajudam, e chá de ervas cura.','Ícones redesenhados: agachar, deitar, sentar, apito, carnes, peixes, frutas e legumes.'];
 
 
 
@@ -568,12 +568,12 @@ const FGR=[['carne','carne','Carnes e peixes'],['fruta','fruta','Frutas e bagas'
 const FCAT={carne:['carne','assada','nobre','nobrea','peixe','peixea','pnobre','pnobrea','defumada','nobres'],fruta:['amarbaga','azulbaga','mejobaga','narcobaga','estimubaga','fruta'],veg:['legume','raiz','capiml','citronal'],nat:['cogag','cogaq','cogas','cogau','cogra','florr','mel','seiva'],ovo:['ovoxp','ovo','ovom','ovog','ovoxg','ovoesp'],ref:['tmed','tene','pimenta','curryf','resist','lazaro','calien','caldo','tartaro','bifes','bolov','bebcog'],rac:['rac1','rac2','rac3','rac4','rac5','rac6']};
 const EFN={pele:'Frio não incomoda',fresco:'Calor não incomoda e a sede cai pela metade',forca:'+40% de força nos golpes',mira:'Fabrica e colhe mais rápido',casca:'Recebe um quarto a menos de dano e recupera vida',peito:'O ar dura três vezes mais debaixo da água',mente:'+50% de experiência',sombra:'Caçadores demoram a notar você',folego:'Correr gasta metade da estamina',animo:'O cansaço não aumenta e a fome cai devagar',cura:'Cura você e seus herbívoros por perto'};
 {const N=(k,n,d,o)=>{IT[k].n=n;if(d)IT[k].d=d;if(o)IT[k].o=o};
-N('carne','Carne crua','Crua não se come. Asse na fogueira e tire no ponto. Caçadores aceitam crua.','Animais caçados.');N('assada','Carne cozida','Carne tirada no ponto. Enche bem.','Carne crua assada na fogueira.');N('peixe','Carne de peixe crua','Crua não se come. Asse na fogueira. Pteranodonte e crocodilo adoram.');N('peixea','Carne de peixe cozida','Leve e boa para a vida.','Peixe cru assado na fogueira.');N('defumada','Carne seca','Dura semanas e entra em rações.','Carne cozida na caixa de conservação.');N('fruta','Tintobaga','Baga vermelha. Dodô e parassauro adoram.','Moitas com bagas vermelhas.');N('legume','Cenoura-rocha','Crocante e firme. A favorita do triceratops.','Folhas altas na campina, e no canteiro.');N('mel','Mel de abelha gigante','Doce, cura e quase não estraga.','Colmeias em troncos da mata, ou na sua colmeia.');N('ovo','Ovo pequeno','Alimenta pouco. Bom em omelete e ração.','Ninhos na campina, e dodôs no seu ninho.')}
+N('carne','Carne crua','Crua dá enjoo. Asse na fogueira e tire no ponto. Caçadores aceitam crua.','Animais caçados.');N('assada','Carne cozida','Carne tirada no ponto. Enche bem.','Carne crua assada na fogueira.');N('peixe','Carne de peixe crua','Crua dá enjoo. Asse na fogueira. Pteranodonte e crocodilo adoram.');N('peixea','Carne de peixe cozida','Leve e boa para a vida.','Peixe cru assado na fogueira.');N('defumada','Carne seca','Dura semanas e entra em rações.','Carne cozida na caixa de conservação.');N('fruta','Tintobaga','Baga vermelha. Dodô e parassauro adoram.','Moitas com bagas vermelhas.');N('legume','Cenoura-rocha','Crocante e firme. A favorita do triceratops.','Folhas altas na campina, e no canteiro.');N('mel','Mel de abelha gigante','Doce, cura e quase não estraga.','Colmeias em troncos da mata, ou na sua colmeia.');N('ovo','Ovo pequeno','Alimenta pouco. Bom em omelete e ração.','Ninhos na campina, e dodôs no seu ninho.')}
 Object.assign(IT.carne,{f:{h:0,raw:1}});IT.peixe.f={h:0,raw:1};
 {const F=(g,id,n,i,w,c,f,sp,d,o,z={})=>X(id,n,i,w,c,d,{f,sp,...(o?{o}:{}),...z});
 
-F('carne','nobre','Carne nobre crua','carne',.5,'#a8283a',{h:0,raw:1},14,'Crua não se come. Asse na fogueira. Os grandes caçadores preferem esta.','Animais grandes, como triceratops e estegossauro.');F('carne','nobrea','Carne nobre cozida','carne',.45,'#8a3f22',{h:62,v:18},64,'A melhor carne da ilha.','Carne nobre crua assada na fogueira.');
-F('carne','pnobre','Carne de peixe nobre crua','peixe',.45,'#3f7fb0',{h:0,raw:1},12,'Crua não se come. Asse na fogueira.','Peixes grandes: pesque de vara com isca, ou cace no mar.');F('carne','pnobrea','Carne de peixe nobre cozida','peixe',.4,'#e0a04a',{h:50,v:24},52,'Posta grossa e macia.','Peixe nobre cru assado na fogueira.');
+F('carne','nobre','Carne nobre crua','carne',.5,'#a8283a',{h:0,raw:1},14,'Crua dá enjoo. Asse na fogueira. Os grandes caçadores preferem esta.','Animais grandes, como triceratops e estegossauro.');F('carne','nobrea','Carne nobre cozida','carne',.45,'#8a3f22',{h:62,v:18},64,'A melhor carne da ilha.','Carne nobre crua assada na fogueira.');
+F('carne','pnobre','Carne de peixe nobre crua','peixe',.45,'#3f7fb0',{h:0,raw:1},12,'Crua dá enjoo. Asse na fogueira.','Peixes grandes: pesque de vara com isca, ou cace no mar.');F('carne','pnobrea','Carne de peixe nobre cozida','peixe',.4,'#e0a04a',{h:50,v:24},52,'Posta grossa e macia.','Peixe nobre cru assado na fogueira.');
 
 F('carne','nobres','Carne nobre seca','carne',.35,'#6a2f24',{h:44,v:8},480,'Dura semanas e entra nas melhores rações.','');F('mais','queimada','Carne queimada','carne',.3,'#2f2622',{h:7,v:-3},80,'Passou do ponto. Mata pouca fome, e serve para a composteira.','Carne esquecida no fogo.');
 
@@ -1721,14 +1721,14 @@ const gAss={c:()=>{const B=new GB();B.add(sph(.15,11,8),{...TI,k:1,m:T4(0,0,0,0,
 {const {bife,posta}=FM_,GR='#33190c',PAU='#c79a62';
 const folhas=(B,L)=>L.forEach(([x,z,a,s,c])=>B.add(folha(.26*s,.5*s),{c:c||'#5f9f3c',m:T4(x,.03,z,-.12,0,a)}));
 
-const anel=(B,m,r,t,sy=1)=>B.add(new THREE.TorusGeometry(r,t,5,16).rotateY(PI/2),{c:GR,m:m.clone().multiply(T4(0,0,0,0,0,.22,1,sy,1))});
+const anel=(B,m,r,t,sy=1)=>B.add(new THREE.TorusGeometry(r,t,5,16).rotateY(PI/2),{c:'#6b3216',m:m.clone().multiply(T4(0,0,0,0,0,.22,1,sy,1))});
 const corte=B=>{const m=T4(0,.27,0,-.3,.22,.08);const C=(r,d,o,z=0)=>B.add(cyl(r,r,d,20).rotateX(PI/2),{...o,m:m.clone().multiply(T4(0,0,z,0,0,0,1.18,.98,1))});C(.27,.13,{c:'#fff3e4'});C(.222,.15,{c:'#d92f3a'});const p=(x,y,r,d,c)=>B.add(cyl(r,r,d,12).rotateX(PI/2),{c,m:m.clone().multiply(T4(x,y,0))});p(-.07,.05,.07,.17,'#fffaf0');p(-.07,.05,.036,.178,'#e39a8c');for(const L of [[[.05,.14],[.13,.1],[.19,.02]],[[.02,-.03],[.1,-.06],[.17,-.1]],[[-.16,-.08],[-.07,-.12],[.02,-.16]]])B.add(limb(L.map(([x,y])=>V3(x,y,.076)),.015,.008,5,4),{c:'#ffe4d8',m})};
-const espeto=B=>{const m=T4(0,.29,0,0,.1,.62);B.add(cyl(.017,.017,.92,7).rotateZ(PI/2),{c:PAU,m});B.add(new THREE.ConeGeometry(.017,.06,7).rotateZ(-PI/2),{c:PAU,m:m.clone().multiply(T4(.49,0,0))});for(const [x,r,c] of [[-.25,.155,'#d98a34'],[.0,.175,'#c97a2c'],[.25,.155,'#e09a42']]){const q=m.clone().multiply(T4(x,0,0));B.add(sph(r,11,8),{c,k:1,m:q.clone().multiply(T4(0,0,0,0,0,0,.88,1.08,.95)),f:(k,v,n)=>k.multiplyScalar(.84+.24*n.y)});for(const s of [-.05,.05])anel(B,q.clone().multiply(T4(s,0,0)),r*.965,.013,1.06)}};
+const espeto=B=>{const m=T4(0,.29,0,0,.1,.62);B.add(cyl(.017,.017,.92,7).rotateZ(PI/2),{c:PAU,m});B.add(new THREE.ConeGeometry(.017,.06,7).rotateZ(-PI/2),{c:PAU,m:m.clone().multiply(T4(.49,0,0))});for(const [x,r,c] of [[-.25,.155,'#a5552b'],[.0,.175,'#94481f'],[.25,.155,'#ad5f32']]){const q=m.clone().multiply(T4(x,0,0));B.add(sph(r,11,8),{c,k:1,m:q.clone().multiply(T4(0,0,0,0,0,0,.88,1.08,.95)),f:(k,v,n)=>k.multiplyScalar(.84+.24*n.y)});for(const s of [-.05,.05])anel(B,q.clone().multiply(T4(s,0,0)),r*.965,.013,1.06)}};
 
 const cabo=B=>{B.add(limb([V3(.2,.3,-.02),V3(.33,.42,-.03),V3(.45,.55,-.04)],.04,.032,6,8),{c:'#fffaf0'});for(const s of [-1,1])B.add(sph(.045,7,6),{c:'#fffaf0',m:T4(.46+s*.025,.565-s*.025,-.04)})};
 const nobreAssada=B=>{cabo(B);folhas(B,[[0,-.14,.1,1.08,'#4f8f38'],[-.06,-.12,.8,.98,'#6fae48'],[-.1,-.1,1.4,.9],[.1,-.1,-1.4,.9]]);bife('#cf8234','#8a4a1e')(B);const m=T4(0,.24,-.03,-.35,.25,.1);for(const [x,y,l,a] of [[-.03,.13,.3,.6],[.03,.03,.42,.6],[.09,-.07,.34,.6]])B.add(box(l,.026,.02),{c:GR,m:m.clone().multiply(T4(x,y,.142,0,0,a))})};
 const peixeCru=B=>{fishG('#4f9fd0')(B);B.add(sph(.036,8,6),{c:'#fffdf4',m:T4(.2,.175,.05,0,0,0,1,1,.6)});B.add(sph(.02,6,5),{c:'#141c1e',m:T4(.205,.175,.074)});B.add(limb([V3(.11,.24,.05),V3(.075,.16,.082),V3(.1,.08,.055)],.009,.007,4,4),{c:'#2f6f98'})};
-const peixeAssado=B=>{const m=T4(0,.3,0,0,.1,.62);B.add(cyl(.016,.016,1.02,7).rotateZ(PI/2),{c:PAU,m});B.add(sph(.15,12,8),{c:'#e0a23e',k:1,m:m.clone().multiply(T4(.05,0,0,0,0,0,1.7,.92,.55)),f:(k,v,n)=>k.multiplyScalar(.84+.24*n.y)});const g=new THREE.ConeGeometry(.13,.17,3);B.add(g,{c:'#b86c26',m:m.clone().multiply(T4(-.26,0,0,0,0,-PI/2,1,1,.3))});B.add(new THREE.ConeGeometry(.07,.12,3),{c:'#b86c26',m:m.clone().multiply(T4(.03,.15,0,0,0,.4,1,1,.25))});for(const [x,r] of [[-.08,.108],[.0,.134],[.08,.134],[.15,.115]])B.add(new THREE.TorusGeometry(r,.013,5,18).rotateY(PI/2),{c:GR,m:m.clone().multiply(T4(x,0,0,0,0,.25,1,.92,.58))});B.add(sph(.022,6,5),{c:'#fffdf4',m:m.clone().multiply(T4(.235,.025,.05))})};
+const peixeAssado=B=>{const m=T4(0,.3,0,0,.1,.62);B.add(cyl(.016,.016,1.02,7).rotateZ(PI/2),{c:PAU,m});B.add(sph(.15,12,8),{c:'#d39a63',k:1,m:m.clone().multiply(T4(.05,0,0,0,0,0,1.7,.92,.55)),f:(k,v,n)=>k.multiplyScalar(.84+.24*n.y)});const g=new THREE.ConeGeometry(.13,.17,3);B.add(g,{c:'#a8652f',m:m.clone().multiply(T4(-.26,0,0,0,0,-PI/2,1,1,.3))});B.add(new THREE.ConeGeometry(.07,.12,3),{c:'#a8652f',m:m.clone().multiply(T4(.03,.15,0,0,0,.4,1,1,.25))});for(const [x,r] of [[-.08,.108],[.0,.134],[.08,.134],[.15,.115]])B.add(new THREE.TorusGeometry(r,.013,5,18).rotateY(PI/2),{c:'#6b3216',m:m.clone().multiply(T4(x,0,0,0,0,.25,1,.92,.58))});B.add(sph(.022,6,5),{c:'#fffdf4',m:m.clone().multiply(T4(.235,.025,.05))})};
 const postaAssada=B=>{folhas(B,[[-.12,-.12,.6,.95,'#4f8f38'],[.12,-.12,-.6,.95,'#4f8f38'],[-.16,-.05,1.35,.72,'#6fae48'],[.16,-.05,-1.35,.72,'#6fae48']]);posta('#eab254','#9a5a22')(B);for(const x of [-.12,-.02,.08])B.add(box(.024,.014,.27),{c:GR,m:T4(.05+x,.332,.02,0,.35)});for(const [x,a] of [[-.1,.1],[.1,.1]])B.add(box(.026,.1,.02),{c:GR,m:T4(x,.13,.155,0,a)});B.add(cyl(.095,.095,.03,14).rotateX(PI/2),{c:'#ecd83a',m:T4(.23,.1,.2,-.3)});B.add(cyl(.074,.074,.036,14).rotateX(PI/2),{c:'#fdf6b8',m:T4(.23,.1,.2,-.3)})};
 const carvao=B=>{B.add(cyl(.017,.017,.8,6).rotateZ(PI/2),{c:'#4a3a30',m:T4(0,.2,0,0,.1,.16)});B.add(new THREE.IcosahedronGeometry(.21,1),{c:'#1b1715',k:1,m:T4(0,.2,0,.2,.3,.1,1.2,.88,.9),f:(q,v)=>q.multiplyScalar(.7+.9*jt(v.x*14,v.y*14,v.z*14))});for(const L of [[[-.17,.25,.12],[-.08,.2,.18],[-.1,.12,.17]],[[-.02,.34,.12],[.03,.25,.185],[-.02,.19,.195],[.04,.1,.165]],[[.12,.29,.13],[.15,.2,.15],[.21,.17,.1]]])B.add(limb(L.map(p=>V3(...p)),.013,.008,7,4),{c:'#ff7a2a'});for(const [x,s] of [[-.09,1],[.08,.8]])B.add(limb([V3(x,.4,0),V3(x+.05*s,.48*1,.01),V3(x-.04*s,.55,0),V3(x+.03*s,.64,0)],.026,.008,9,5),{c:'#b9b4b0'})};
 const mosca=(B,x,y,z,a)=>{B.add(sph(.034,7,5),{c:'#1a1a22',m:T4(x,y,z,0,a,0,1.5,1,1)});for(const s of [-1,1])B.add(sph(.03,6,4),{c:'#f2f6f8',m:T4(x-.01,y+.04,z+s*.02,0,a,s*.5,.6,1.35,.3)})};
@@ -4868,7 +4868,7 @@ function buildHud(){const h=el(`<div id="hud">
  const tap=(id,f)=>UI.els[id].addEventListener('click',()=>{SFX.init();SFX.play('ui');f()});tap('st',()=>openPan('eu'));tap('mm',()=>openPan('mapa'));tap('bb',()=>openPan('bolsa'));UI.els.fsb.addEventListener('click',()=>FS.go());FS.sync();tap('goal',()=>openPan('diario'))}
 function whistle(){SFX.play('apito');const L=CR.filter(c=>c.tame&&!c.dead);if(!L.length){for(const c of CR)if(!c.dead&&c.d.d==='c'&&c.pd<c.d.se*1.4&&c.st==='graze')c.eye=1;return UI.toast('Você ainda não tem animal domado','pata')}let n=0;for(const c of L){if(c===PL.mount)continue;c.tame.order='segue';if(c.st!=='fight'||c.pd>25)c.st='follow';if(c.pd>45)placeNear(c);n++}UI.toast(n>1?`${n} animais vêm até você`:'Seu animal vem até você','pata')}
 
-const sellFood=c=>{const L=FOODS.filter(f=>cnt(f)&&eats(c,f)).sort((a,b)=>eats(c,b)-eats(c,a));return L[0]};
+const sellFood=c=>{const L=DM40.lista(c).filter(f=>cnt(f)&&eats(c,f)).sort((a,b)=>eats(c,b)-eats(c,a));return L[0]};
 function findCtx(){if(PL.dead||GH.id||PL.rest)return null;if(PL.mount)return PL.mount.aq?{i:'pata',l:'Desmontar',f:dismount}:{i:'descer',l:'Descer',f:dismount};
  for(const o of PISTAS)if(d2(o.x,o.z,PL.x,PL.z)<2.1&&!G.notes.includes(o.i))return{i:'livro',l:'Ler',f:()=>readNote(o)};
  for(const b of G.bags)if(d2(b.x,b.z,PL.x,PL.z)<2.2)return{i:'bolsa',l:'Recuperar',f:()=>{for(const s of b.inv)give(s.id,s.n,{q:1,...pickO(s)});G.bags.splice(G.bags.indexOf(b),1);UI.toast('Mochila recuperada','bolsa');drawBags()}};
@@ -4974,7 +4974,7 @@ const PAN={
  bolsa(p){const w=weight(),m=maxW();p.innerHTML=`<h2>Mochila</h2><p class="mut">Peso ${w.toFixed(1)} de ${m} kg${w>m?'. Pesada demais: você anda devagar e não corre.':''}</p><div class="gd">${G.inv.length?invGrid(G.inv,UI.sel):''}</div>${G.inv.length?'':'<p style="margin-top:1rem">Vazia por enquanto. Colha moitas, galhos e pedrinhas perto da praia.</p>'}`;const s=G.inv[UI.sel];if(s){const d=IT[s.id],f=d.f;const t=[];if(f){if(f.h)t.push(`+${f.h} fome`);if(f.t)t.push(`+${f.t} sede`);if(f.v)t.push(`${f.v>0?'+':''}${f.v} vida`)}if(s.t)t.push(`estraga em ${Math.max(1,Math.round(s.t-now()))} h`);const e=el(`<div class="dt"><div><b>${d.n}</b><p class="mut">${[d.d,t.join(', ')].filter(Boolean).join(' ')||'Material para fabricar e construir.'}</p></div></div>`);const B=(h,c,fn)=>{const b=el(`<button class="bn ${c}">${h}</button>`);b.onclick=()=>{SFX.play('ui');fn();if(UI.pan)drawPan()};e.append(b)};if(f)B('Comer','or',()=>{closePan();G.p.equip=s.id;eat(s.id)});if(s.id==='curativo')B('Usar','or',()=>{closePan();bandage()});if(s.id==='cantil')B('Beber','or',()=>{closePan();drinkCantil()});if(d.k==='arma'||f||s.id==='cantil'||s.id==='curativo'){B(G.p.equip===s.id?'Guardar':'Pôr na mão','',()=>{G.p.equip=G.p.equip===s.id?null:s.id});B(G.bar.includes(s.id)?'Tirar da barra':'Pôr na barra','lt',()=>{const i=G.bar.indexOf(s.id);if(i>=0)G.bar[i]=null;else{let j=G.bar.indexOf(null);if(j<0)j=5;G.bar[j]=s.id}UI.dirty=1})}B('Largar','lt',()=>{const n=d.dur?1:Math.max(1,Math.ceil(s.n/2));if(s.id==='carne'||s.id==='peixe'){const c=CR.filter(c=>!c.dead&&!c.tame&&c.d.d==='c'&&cdist(c,PL)<60).sort((a,b)=>a.pd-b.pd)[0];if(c&&c.st!=='fight'){c.home={x:PL.x,z:PL.z};c.wx=PL.x;c.wz=PL.z;c.wa=1;c.wt=9;UI.toast('O cheiro de carne atrai caçadores','carne')}}s.n-=n;if(s.n<=0){G.inv.splice(G.inv.indexOf(s),1);UI.sel=null}UI.dirty=1});p.append(e)}for(const b of p.querySelectorAll('[data-i]'))b.onclick=()=>{UI.sel=+b.dataset.i===UI.sel?null:+b.dataset.i;drawPan();const d=$('.dt',p);if(d)d.scrollIntoView({block:'nearest'})}},
  fab(p){p.innerHTML='<h2>Fabricar</h2><p class="mut">O que está em vermelho ainda falta.</p>';for(const r of [...RC].sort((a,b)=>(a.l>G.p.lv)-(b.l>G.p.lv)||(has(b.q)-has(a.q)))){const lk=r.l>G.p.lv,d=IT[r.id];const e=el(`<div class="rc ${lk?'lk':''}">${ic(d.i)}<div><b>${d.n}${r.n?' x'+r.n:''}</b><p>${lk?`Libera no nível ${r.l}.`:r.t}</p>${lk?'':cost_(r.q)}</div><button class="bn or" ${lk||!has(r.q)?'disabled':''}>Fazer</button></div>`);e.lastChild.onclick=()=>{pay(r.q);give(r.id,r.n||1);SFX.play('martelo');gainXp(8+r.l*2,'sobre');goal('f_'+r.id);drawPan()};p.append(e)}},
  cons(p){p.innerHTML=`<h2>Construir</h2><p class="mut">Escolha a peça, mire com a câmera e toque em Colocar.${G.ch==='bento'?' Você gasta 25% menos.':''}</p>`;for(const b of BD){const lk=b.l>G.p.lv,q=cost(b.q);const e=el(`<div class="rc ${lk?'lk':''}">${ic(I[b.id]?b.id:b.id==='tochap'?'tocha':'casa')}<div><b>${b.n}</b><p>${lk?`Libera no nível ${b.l}.`:b.t}</p>${lk?'':cost_(q)}</div><button class="bn or" ${lk||!has(q)?'disabled':''}>Montar</button></div>`);e.lastChild.onclick=()=>{closePan();startBuild(b.id)};p.append(e)}const near=G.st.filter(s=>{const q=structPose(s);return d2(q[0],q[1],PL.x,PL.z)<4.2}).slice(0,8);if(near.length){p.append(el('<h3>Desmontar por perto</h3>'));const w=el('<div class="sg"></div>');for(const s of near){const b=el(`<button>${ic('x')}${BI[s.t].n}</button>`);b.onclick=()=>{const q=cost(BI[s.t].q);for(const k in q)give(k,Math.floor(q[k]/2),{q:1});if(s.inv)for(const i of s.inv)give(i.id,i.n,{q:1,dur:i.dur});removeStruct(s);UI.toast('Metade do material voltou para a mochila','martelo');drawPan()};w.append(b)}p.append(w)}},
- animais(p,sel){const L=CR.filter(c=>c.tame&&!c.dead);p.innerHTML='<h2>Seus animais</h2>'+(L.length?'':`<p class="mut">Nenhum ainda. Comece por um dodô ou parassauro.</p><h3>Como domar</h3><div class="gl">${ic('agachar')}<span>Agache e chegue devagar, sem arma na mão.</span></div><div class="gl">${ic('fruta')}<span>Ofereça a comida favorita até a confiança encher.</span></div><div class="gl">${ic('calma')}<span>Caçadores só aceitam dormindo: use flecha calmante e depois ofereça carne ou peixe.</span></div><div class="gl">${ic('sela')}<span>Com uma sela, você monta.</span></div>`);if(sel)L.sort((a,b)=>(b===sel)-(a===sel));for(const c of L){const T=c.tame;const e=el(`<div class="an"><div class="h">${lvb(c.d.lv)}<b>${esc(T.name)}</b><span class="mut">${c.d.n}, a ${Math.round(cdist(c,PL))} m</span></div><div class="bars"><span>Vida</span>${bar(c.hp/c.mhp,'#d9402f')}<span>Barriga</span>${bar(T.food/100,'#e79a3c')}</div><div class="sg m"></div><div class="sg o" style="margin-top:.6rem"></div></div>`);const add=(w,h,on,f)=>{const b=el(`<button class="${on?'on':''}">${h}</button>`);b.onclick=()=>{SFX.play('ui');f();if(UI.pan)drawPan()};$(w,e).append(b)};for(const [k,i,n] of [['passivo','olho','Passivo'],['defende','escudo','Defende'],['agressivo','pata','Agressivo']])add('.m',ic(i)+n,T.mode===k,()=>{T.mode=k;if(k==='passivo'){c.st='follow';c.tgt=null}UI.toast(`${T.name}: ${{passivo:'fica por perto e não briga',defende:'protege você se algo atacar',agressivo:'ataca o que ameaçar o grupo'}[k]}`,'pata')});
+ animais(p,sel){const L=CR.filter(c=>c.tame&&!c.dead);p.innerHTML='<h2>Seus animais</h2>'+(L.length?'':`<p class="mut">Nenhum ainda. Comece por um dodô.</p><h3>Como domar</h3><div class="gl">${ic('mao')}<span>Selvagem acordado não aceita comida. Os baixos e fracos, como o dodô, dormem com socos.</span></div><div class="gl">${ic('fruta')}<span>Quando ele dormir, ofereça a comida favorita até a confiança encher.</span></div><div class="gl">${ic('calma')}<span>Os outros dormem com dardo da zarabatana ou flecha calmante.</span></div><div class="gl">${ic('sela')}<span>Com uma sela, você monta.</span></div>`);if(sel)L.sort((a,b)=>(b===sel)-(a===sel));for(const c of L){const T=c.tame;const e=el(`<div class="an"><div class="h">${lvb(c.d.lv)}<b>${esc(T.name)}</b><span class="mut">${c.d.n}, a ${Math.round(cdist(c,PL))} m</span></div><div class="bars"><span>Vida</span>${bar(c.hp/c.mhp,'#d9402f')}<span>Barriga</span>${bar(T.food/100,'#e79a3c')}</div><div class="sg m"></div><div class="sg o" style="margin-top:.6rem"></div></div>`);const add=(w,h,on,f)=>{const b=el(`<button class="${on?'on':''}">${h}</button>`);b.onclick=()=>{SFX.play('ui');f();if(UI.pan)drawPan()};$(w,e).append(b)};for(const [k,i,n] of [['passivo','olho','Passivo'],['defende','escudo','Defende'],['agressivo','pata','Agressivo']])add('.m',ic(i)+n,T.mode===k,()=>{T.mode=k;if(k==='passivo'){c.st='follow';c.tgt=null}UI.toast(`${T.name}: ${{passivo:'fica por perto e não briga',defende:'protege você se algo atacar',agressivo:'ataca o que ameaçar o grupo'}[k]}`,'pata')});
    add('.o',ic(T.order==='fica'?'apito':'cama')+(T.order==='fica'?'Seguir':'Ficar aqui'),0,()=>{if(T.order==='fica')T.order='segue';else{T.order='fica';c.home={x:c.x,z:c.z}}c.st='follow'});const f=sellFood(c);if(cdist(c,PL)<7+c.d.R){add('.o',ic(f?IT[f].i:'fruta')+(f?'Dar '+IT[f].n.toLowerCase():'Sem comida que ele goste'),0,()=>{if(!f)return;take(f);T.food=Math.min(100,T.food+26*eats(c,f));c.hp=Math.min(c.mhp,c.hp+c.mhp*.08);SFX.play('mastiga');gainXp(1,'cuidado')});if(c.d.ride){if(!T.saddle)add('.o',ic('sela')+(cnt('sela')?'Pôr a sela':'Precisa de sela'),0,()=>{if(!cnt('sela'))return UI.toast('Você precisa de uma sela. Ela libera no nível 4, em Fabricar.','sela');take('sela');T.saddle=1;UI.toast('A sela está colocada. Toque em Montar.','sela')});else add('.o',ic('sela')+'Montar',0,()=>{closePan();mount(c)})}if((T.dung||0)<=now())add('.o',ic('esterco')+'Juntar esterco',0,()=>{T.dung=now()+10;give('esterco',c.d.R>1.5?3:c.d.R>1?2:1)})}p.append(e)}},
  diario(p){p.innerHTML='<h2>Diário</h2>';PH.forEach((f,i)=>{if(i>G.ph)return p.append(el(`<div><h3 class="mut">${i+1}. ${f.n}</h3><p class="mut">Começa quando a fase anterior terminar.</p></div>`));const e=el(`<div><h3>${i+1}. ${f.n}</h3><p class="mut">${f.d}</p></div>`);for(const g of f.g){const n=G.goals[g[0]]||0,ok=n>=g[2];e.append(el(`<div class="gl ${ok?'ok':''}">${ic(ok?'check':'seta')}<span>${g[1]}</span>${g[2]>1?`<em>${n}/${g[2]}</em>`:''}</div>`))}p.append(e)});p.append(el(`<h3>Pistas da cidade (${G.notes.length}/${NOTES.length})</h3>`));for(const i of G.notes)p.append(el(`<div class="an"><b>${NOTES[i][0]}</b><p>${NOTES[i][1]}</p></div>`))},
  nota(p,i){p.innerHTML=`<h2>${NOTES[i][0]}</h2><p style="font-size:1.8rem;margin-top:1.4rem;max-width:44rem">${NOTES[i][1]}</p><p class="mut" style="margin-top:1.4rem">Guardado no diário. Pistas: ${G.notes.length} de ${NOTES.length}.</p>`},
@@ -5240,7 +5240,7 @@ const variant=c=>{const e=G.p.equip;return e&&tcl(e)===c?e:null};
 mainAct=function(){if(PL.dead)return;if(PL.fish)return reel();const id=G.p.equip&&cnt(G.p.equip)?G.p.equip:null;if(GH.id||GH.ed){placeBuild();return}if(PL.sit){PL.sit=null;return}if(PL.mount){mountAttack();return}const c=id&&tcl(id);
  if(id&&isFood(id))return eat(id);if(id==='cantil'||id==='odre'||id==='balde')return drinkCantil();if(id==='curativo'||id==='pomada')return bandage(id);if(id==='kit')return useKit();if(id==='martelo')return startEdit();
  if(G.p.en<3)return UI.toast('Você está sem estamina. Pare para recuperar.','folego');if(c==='arco')return shoot();if(id==='vara')return cast();if(id==='pa')return dig();if(id==='regador')return waterAll();
- const w=WP[id]||WP.null,spear=c==='lanca'||c==='cajado';if(!swing(spear?'estocada':'golpe',spear?.55:.62,()=>{const t=frontCreature(w[1],.95,c=>!c.dead&&!c.tame);if(t){hurt(t,w[0]*dmgK()*rand(.9,1.1),PT);if(id)wear(id,1.5);SFX.play('acerta');CAM.sh=.12;return}if(id==='foice')return reap();if(!spear)chop(id)}))return;G.p.en-=id?5:3;PL.enT=.8;const t=frontCreature(w[1]+2.5,1.4,c=>!c.dead&&!c.tame);if(t)PL.face=Math.atan2(t.x-PL.x,t.z-PL.z);SFX.play('vento')};
+ const w=WP[id]||WP.null,spear=c==='lanca'||c==='cajado';if(!swing(spear?'estocada':'golpe',spear?.55:.62,()=>{const t=frontCreature(w[1],.95,c=>!c.dead&&!c.tame);if(t){hurt(t,w[0]*dmgK()*rand(.9,1.1),PT,{golpe:id||'soco'});if(id)wear(id,1.5);SFX.play('acerta');CAM.sh=.12;return}if(id==='foice')return reap();if(!spear)chop(id)}))return;G.p.en-=id?5:3;PL.enT=.8;const t=frontCreature(w[1]+2.5,1.4,c=>!c.dead&&!c.tame);if(t)PL.face=Math.atan2(t.x-PL.x,t.z-PL.z);SFX.play('vento')};
 const ORE={oreC:['mcobre','#4fb89a'],oreF:['mferro','#c4583a'],coal:['carvao','#3a3842']};
 chop=function(id){const o=frontObj(1.5,o=>['tree','rock'].includes(KIND[o.t].cat));if(!o)return;const cat=KIND[o.t].cat,c=id&&tcl(id),fe=id==='machadof'||id==='picaretaf',bt=G.ch==='bento'?1:0,sk=skl('sobre');CAM.sh=.06;vL.t=-9;
  if(cat==='tree'){const pl=o.t==='palm';if(c!=='machado'){o.hp=(o.hp||0)+1;fx(o.x,o.y+1.6,o.z,'#c9a06a',4);SFX.play('corta');if(o.hp>4)return UI.toast('Sem machado, você só tira galhos. Fabrique um machado.','machado');give('madeira',1);if(pl||Math.random()<.3)give('palha',pl?2:1);gainXp(1,'sobre');return}
@@ -5640,7 +5640,7 @@ function catalog(p,o){ajustaTempos();const K=o.k;p.className='pg ct';const rs=o.
   if(!rs.some(r=>r.rid===CU.sel[K])||(L.length&&!L.some(r=>r.rid===CU.sel[K]))){CU.sel[K]=(L.find(ready)||L.find(r=>known(r))||L[0]||rs[0]).rid;const b=G_.querySelector(`[data-r="${CU.sel[K]}"]`);if(b)b.classList.add('on')}G_.scrollTop=top?0:y;det()};
  const det=()=>{const r=REC[CU.sel[K]];if(!r){D_.innerHTML='';return}const lk=!known(r),q=rcost(r),st=r.s?(o.st||statNear(r.s)):null,mx=lk||r.s&&!st?0:maxN(r),kt=r.b?kitN(r.b):cnt(r.id),n=CU.n=clamp(CU.n,1,Math.max(1,mx)),d=IT[r.id];const v=spd(st,r);const y=D_.scrollTop;D_.innerHTML='';const fv=G.fav.includes(r.rid);
   const top=el(`<div class="dh"><button class="fv" aria-label="Favorita">${ic(fv?'estrela':'estrelav')}</button><div class="dn"><b>${nameOf(r)}${r.n?` x${r.n}`:''}</b><em>Etapa ${stgOf(r.l)+1}, nível ${r.l}${r.b?'':kt?`. Você tem ${kt}`:''}</em></div></div>`);top.prepend(mi(r.id,'bg'));$('.fv',top).onclick=()=>{SFX.play('ui');if(fv)G.fav.splice(G.fav.indexOf(r.rid),1);else G.fav.push(r.rid);list()};D_.append(top);
-  const f=d.f,ex=f?[f.h?`+${f.h} fome`:'',f.t?`+${f.t} sede`:'',f.v?`${f.v>0?'+':''}${f.v} vida`:'',f.ds?`+${f.ds} descanso`:'',d.sp?`dura ${Math.round(d.sp/24)||1} ${Math.round(d.sp/24)>1?'dias':'dia'}`:''].filter(Boolean).join(', '):'';D_.append(el(`<p class="ds">${r.t}${d.d&&!r.b&&d.d!==r.t?' '+d.d:''}${ex?` <b>${ex}.</b>`:''}${f&&typeof nutLinha==='function'?nutLinha(r.id):''}</p>`));
+  const f=d.f,ex=f?[f.h?`Saciedade ${f.h}`:'',f.t?`+${f.t} sede`:'',f.v?`${f.v>0?'+':''}${f.v} vida`:'',f.ds?`+${f.ds} descanso`:'',d.sp?`dura ${Math.round(d.sp/24)||1} ${Math.round(d.sp/24)>1?'dias':'dia'}`:''].filter(Boolean).join(', '):'';D_.append(el(`<p class="ds">${r.t}${d.d&&!r.b&&d.d!==r.t?' '+d.d:''}${ex?` <b>${ex}.</b>`:''}${f&&typeof nutLinha==='function'?nutLinha(r.id):''}</p>`));
   const m=el('<div class="mq"></div>');mi.now=1;for(const k in q){const h=have(k),nd=q[k]*n,ok=h>=nd;const e=el(`<button class="${ok?'':'no'}"><span><b>${h}/${nd}</b>${IT[k].n}</span></button>`);e.prepend(mi(k));e.onclick=()=>{const rr=Object.values(REC).find(z=>z.id===k);UI.toast(IT[k].o?`${IT[k].n}: ${IT[k].o}`:rr?`${IT[k].n}: ${rr.s?BI[rr.s].n.toLowerCase():'à mão'}, nível ${rr.l}`:IT[k].n,k)};m.append(e)}mi.now=0;D_.append(m);
   D_.append(el(`<div class="tq">${ic('relogio')}<span>${mins(r.tm/v*n)}${r.b?` e mais ${mins(upTot({t:r.b})/upSpd({t:r.b}))} para erguer`:''}</span></div>`));if(r.s)D_.append(linhaEst(r,st));const ft=lk?null:faltaDe(r,q,n,st);if(ft&&ft[1])D_.append(el(`<p class="flt">Falta: ${ft[1].join(', ')}.</p>`));
   const a=el('<div class="ac"></div>');if(lk)a.append(el(`<div class="lkm">${ic('cadeado')}<span>Libera no nível ${r.l}. Você está no ${G.p.lv}.</span></div>`));else{const s=el(`<div class="sp"><button aria-label="Menos">&minus;</button><b>${n}</b><button aria-label="Mais">+</button><button class="mx">Máx.</button></div>`);const [x0,x1,x2]=s.querySelectorAll('button');x0.onclick=()=>{CU.n=Math.max(1,CU.n-1);det()};x1.onclick=()=>{CU.n=Math.min(Math.max(1,mx),CU.n+1);det()};x2.onclick=()=>{CU.n=Math.max(1,Math.min(mx,60));det()};a.append(s);const g=btn(`${ic('martelo')}${ft&&mx<1?ft[0]:'Fabricar'}`,'or',()=>{if(enqueue(r,CU.n,o.st)){CU.n=1;list();drawQ()}});g.disabled=mx<1;g.classList.add('mk');a.append(g);if(r.b&&kt)a.append(btn(`Colocar (${kt})`,'gr',()=>{closePan();startBuild(r.b)}))}D_.append(a);D_.scrollTop=y};
@@ -7300,7 +7300,7 @@ PAN.bolsa=p=>{p.className='pg iv';const w=weight(),m=maxW(),q=G.p,hv=w>m;const h
 
 function invDetail(D,h){const s=G.inv[UI.sel];h.parentElement.classList.toggle('sel',!!s);if(!s){const hd=handDmg();D.append(el(`<div class="it1"><em>Resumo</em></div>`),el(`<div class="sc"><dl class="rs" style="margin:0">${[['Golpe',hd===null?'Comida na mão':hd],['Proteção',protOf()?protOf()+'%':'Nenhuma',!protOf()]].map(([a,b,r])=>`<div><dt>${a}</dt><dd class="${r?'r':''}">${b}</dd></div>`).join('')}</dl><p class="tip">${gl('mao')}<span>Toque para ver um item. Dois toques rápidos põem na barra ou tiram dela. Segure e arraste para a mão, a barra ou para fora.</span></p></div>`));return}
  const d=IT[s.id],f=d.f,T=[];const add=(a,b,c)=>T.push(`<div><dt>${a}</dt><dd class="${c||''}">${b}</dd></div>`);const nq=d.sp?iguais(s).reduce((a,z)=>a+z.n,0):s.n;if(!d.dur&&!d.cap)add('Quantidade',nq);if(d.k!=='raro')add('Peso',br1(d.w*nq)+' kg');if(WP[s.id]&&d.k==='arma'&&tcl(s.id)!=='arco')add('Golpe',Math.round(WP[s.id][0]*dmgK()));if(tcl(s.id)==='arco')add('Flecha',Math.round(27*(G.ch==='nair'?1.25:1)*(1+.05*skl('caca')+.08*G.p.at.forca)*(s.id==='arcof'?1.33:1)));if(s.id==='colch')add('Usos',`${s.dur} de ${d.dur}`,s.dur<2?'dn_':'');else if(s.dur!==undefined)add('Inteira',Math.round(s.dur/d.dur*100)+'%',s.dur/d.dur<.25?'dn_':'');if(s.t&&d.sp){const r=s.t-now();add('Estraga em',pzL(r),r<Math.min(6,d.sp/4)?'dn_':'')}if(d.cap)add('Goles',Math.floor(s.u||0)+'/'+capW(s));const pr={casaco:22,casacor:33,armadura:50}[s.id];if(pr)add('Proteção',pr+'%');if(s.id==='mochila')add('Carga','+20 kg');if(s.id==='mochilag')add('Carga','+45 kg');
- const ef=f?[f.h?`+${f.h} fome`:'',f.t?`+${f.t} sede`:'',f.v?`${f.v>0?'+':''}${f.v} vida`:'',f.ds?`+${f.ds} descanso`:''].filter(Boolean).join(', '):'';
+ const ef=f?[f.t?`+${f.t} sede`:'',f.v?`${f.v>0?'+':''}${f.v} vida`:'',f.ds?`+${f.ds} descanso`:''].filter(Boolean).join(', '):'';
  const top=el(`<div class="it1"><div><em>${CATN[kindOf(s.id)]}</em><b style="display:block;margin-top:.5rem">${nmS(s)}</b></div></div>`);const sc=el(`<div class="sc"><div class="it2"><dl style="margin:0">${T.join('')}</dl></div>${ef?`<p><b>${ef}.</b></p>`:''}<p>${d.d||(REC[s.id]&&REC[s.id].t)||'Material para fabricar e construir.'}</p>${d.o?`<p class="tip">${gl('onde')}<span>${d.o}</span></p>`:''}</div>`);$('.it2',sc).prepend(mi(s.id));D.append(top,sc);
  const us=Object.values(REC).filter(r=>r.q[s.id]&&known(r)).slice(0,8);if(us.length){const u=el('<div class="uz"><em>Serve para fazer</em></div>');for(const r of us){const b=el(`<button aria-label="${nameOf(r)}"></button>`);b.append(mi(r.id));b.onclick=()=>goRecipe(r);u.append(b)}sc.append(u)}
  const a=el('<div class="ax"></div>');D.append(a);const B=(t,c,fn)=>{const b=kb(t,c,()=>{fn();if(UI.pan)drawPan()});a.append(b);return b};const main=(t,fn)=>B(t,'or w',fn);
@@ -7445,7 +7445,7 @@ addEventListener('resize',()=>setTimeout(()=>{if(CMA.e&&CMA.pinta)CMA.pinta()},1
 
 function camaNome(s,f){const fim=()=>{const v=i.value.replace(/\s+/g,' ').trim().slice(0,22);if(v)s.nm=v;UI.dirty=1;if(!PL.dead)SAVE.write(1);f&&f()};const e=dialog('Nome da cama','',[['Cancelar','ln'],['Guardar','or',()=>fim()]]);e.classList.add('nm_');const i=el('<input maxlength="22" enterkeyhint="done" autocomplete="off" aria-label="Nome da cama">');i.value=s.nm;$('p',e).replaceWith(i);i.onkeydown=v=>{v.stopPropagation();if(v.key==='Enter'){fim();e.remove()}};i.focus();i.select()}
 
-function camaFicha(s){if(UI.pan)closePan(1);PL.run=0;IN.mx=IN.mz=0;const n=camas().length;const e=el(`<div class="dlg cd_"><div role="dialog" aria-label="Cama"><button class="cl" aria-label="Fechar">${gl('x')}</button><div class="hd"><h2></h2><button aria-label="Trocar o nome">${gl('lapis')}</button></div><div class="us_"></div><div class="b3"><button>${ic('cama')}Deitar</button><button>${ic('lua')}Dormir</button><button class="or" ${n<2?'disabled':''}>${gl('viagem')}Viajar</button></div>${n<2?'<p>Para viajar, faça outra cama em outro lugar da ilha.</p>':''}</div></div>`);const h=$('h2',e);h.textContent=s.nm;UI.pan=e;UI.pk='cama';UI.live=null;let dn=0;e.addEventListener('pointerdown',v=>{dn=1;v.stopPropagation();SFX.init()}); e.addEventListener('click',v=>{if(v.isTrusted&&!dn){v.stopPropagation();v.preventDefault();return}if(v.target===e)closePan()},true);root.append(e);SFX.play('painel_abre');
+function camaFicha(s){if(UI.pan)closePan(1);PL.run=0;IN.mx=IN.mz=0;const n=camas().length;const e=el(`<div class="dlg cd_"><div role="dialog" aria-label="Cama"><button class="cl" aria-label="Fechar">${gl('x')}</button><div class="hd"><h2></h2><button aria-label="Trocar o nome">${gl('lapis')}</button></div><div class="us_"></div><div class="b3"><button>${ic('deitar')}Deitar</button><button>${ic('lua')}Dormir</button><button class="or" ${n<2?'disabled':''}>${gl('viagem')}Viajar</button></div>${n<2?'<p>Para viajar, faça outra cama em outro lugar da ilha.</p>':''}</div></div>`);const h=$('h2',e);h.textContent=s.nm;UI.pan=e;UI.pk='cama';UI.live=null;let dn=0;e.addEventListener('pointerdown',v=>{dn=1;v.stopPropagation();SFX.init()}); e.addEventListener('click',v=>{if(v.isTrusted&&!dn){v.stopPropagation();v.preventDefault();return}if(v.target===e)closePan()},true);root.append(e);SFX.play('painel_abre');
  const us=()=>{const r=cRes(s),q=r<cMax(s)&&repairCost(s),U_=$('.us_',e);U_.innerHTML=`<span class="bar"><i style="width:${r/cMax(s)*100}%;background-color:${r<3?'#ef6a52':'#86c46a'}"></i></span><span class="${r<3?'pg_':''}">${r===1?'Só aguenta mais um uso':`Aguenta mais ${r} usos`}</span>`;if(q){const b=kb(`Consertar`,'',()=>{const c=repairCost(s);if(!c)return;if(!canPay(c))return UI.toast('Falta material: '+lackT(c),'x');payQ(c);delete s.hp;drawStruct(s);SFX.play('martelo');SAVE.write();us()});if(!canPay(q))b.disabled=true;U_.append(b,el(`<small>${Object.entries(q).map(([k,v])=>`${v} ${esc(IT[k].n.toLowerCase())}`).join(', ')}</small>`))}};us();$('.cl',e).onclick=()=>closePan();$('.hd button',e).onclick=()=>camaNome(s,()=>h.textContent=s.nm);const [a,b,c]=e.querySelectorAll('.b3 button');a.onclick=()=>{closePan(1);lieDown(s)};b.onclick=()=>{closePan(1);lieDown(s,1)};c.onclick=()=>camaAbre(s)}
 function camaAbre(s){if(CMA.go)return;const w=camaWhy();if(UI.pan)closePan(1);if(w)return UI.toast(w,/^Perigo/.test(w)?'alerta':'cama');SFX.play('aba');camaTela({de:s})}
 {const o=findCtx;findCtx=function(){const r=o();if(!r||r.i!=='cama'||r.l!=='Dormir')return r;let b=null,q=9;for(const s of G.st)if(ehCama(s)&&!s.c&&Math.abs(s.y-PL.y)<1.6){const d=d2(s.x,s.z,PL.x,PL.z);if(d<q){q=d;b=s}}if(!b)return r;camas();return{...r,l:'Cama',f:()=>camaFicha(b)}}}
@@ -7503,7 +7503,7 @@ const fgOf=id=>IT[id].g||(IT[id].f||id==='podre'?'mais':'');
 function fgRow(have_,on,cb){const r=el('<div class="gf"></div>');for(const [k,i,n] of [['','comida','Todas'],...FGR.filter(g=>have_(g[0]))]){const b=el(`<button class="${on===k?'on':''}" aria-label="${n}">${ic(k?FCAT[k]?FCAT[k][k==='carne'?1:k==='rac'?1:0]:'sopa':'comida')}<span>${n}</span></button>`);b.onclick=()=>{SFX.play('aba');cb(k)};r.append(b);if(on===k&&k)setTimeout(()=>r.scrollLeft=b.offsetLeft-r.clientWidth/2+b.clientWidth/2,0)}return r}
 {const o=PAN.bolsa;PAN.bolsa=p=>{o(p);if(CU.bf!=='com')return;const ca=$('.ca',p);if(!ca)return;const hs=new Set(G.inv.filter(s=>kindOf(s.id)==='com').map(s=>fgOf(s.id)));if(CU.fg&&!hs.has(CU.fg))CU.fg='';const r=fgRow(k=>hs.has(k),CU.fg,k=>{CU.fg=k;UI.sel=null;IVS.y=0;drawPan()});const g=el(`<button class="gu">${gl('onde')}<span>Guia de alimentos</span></button>`);g.onclick=()=>{SFX.play('aba');UI.pk='guia';UI.pa=null;UI.sel=null;drawPan(1)};r.append(g);ca.after(r);if(CU.fg)for(const e of p.querySelectorAll('.sl2[data-i]'))if(fgOf(G.inv[+e.dataset.i].id)!==CU.fg)e.remove()}}
 
-let GUG='carne';PAN.guia=p=>{p.className='pg gc';p.append(el('<h2>Guia de alimentos</h2>'),el('<p class="mut">Carne crua só se come depois de assada na fogueira. Toda comida estraga com o tempo.</p>'));p.append(fgRow(k=>!!FCAT[k],GUG,k=>{GUG=k;drawPan(1)}));const w=el('<div class="gl_"></div>');for(const k in FCAT)if(!GUG||GUG===k)for(const id of FCAT[k]){const d=IT[id],f=d.f,r=REC[id],n=cnt(id),t=[];if(f.h)t.push(`+${f.h} fome`);if(f.t)t.push(`${f.t>0?'+':''}${f.t} sede`);if(f.v)t.push(`${f.v>0?'+':''}${f.v} vida`);if(f.cu)t.push(`+${f.cu} vida aos poucos`);if(f.ds)t.push(`${f.ds>0?'+':''}${f.ds} descanso`);const wh=r?`${r.s?BI[r.s].n:'À mão'}, nível ${r.l}: ${Object.entries(r.q).map(([q,v])=>`${v} ${IT[q].n.toLowerCase()}`).join(', ')}.`:d.o||'';const e=el(`<button class="gx"><span><b>${d.n}${n?`<em>${n}</em>`:''}</b><p>${d.d||''}${d.ef?` <i>${EFN[d.ef[0]]} por ${Math.round(d.ef[1]/60)||1} min.</i>`:''}${t.length?` <i>${t.join(', ')}.</i>`:''}${d.sp?` Dura ${pzL(d.sp)}.`:''}</p><p>${wh}</p></span></button>`);e.prepend(mi(id));if(r)e.onclick=()=>goRecipe(r);w.append(e)}p.append(w)};
+let GUG='carne';PAN.guia=p=>{p.className='pg gc';p.append(el('<h2>Guia de alimentos</h2>'),el('<p class="mut">Saciedade é quanto cada comida enche, de 0 a 100. Crua e estragada fazem mal, e fruta demais também.</p>'));p.append(fgRow(k=>!!FCAT[k],GUG,k=>{GUG=k;drawPan(1)}));const w=el('<div class="gl_"></div>');for(const k in FCAT)if(!GUG||GUG===k)for(const id of FCAT[k]){const d=IT[id],f=d.f,r=REC[id],n=cnt(id),t=[];if(f.h)t.push(`Saciedade ${f.h} (${CM40.nome(f.h)})`);if(f.t)t.push(`${f.t>0?'+':''}${f.t} sede`);if(f.v)t.push(`${f.v>0?'+':''}${f.v} vida`);if(f.cu)t.push(`+${f.cu} vida aos poucos`);if(f.ds)t.push(`${f.ds>0?'+':''}${f.ds} descanso`);const wh=r?`${r.s?BI[r.s].n:'À mão'}, nível ${r.l}: ${Object.entries(r.q).map(([q,v])=>`${v} ${IT[q].n.toLowerCase()}`).join(', ')}.`:d.o||'';const e=el(`<button class="gx"><span><b>${d.n}${n?`<em>${n}</em>`:''}</b><p>${d.d||''}${d.ef?` <i>${EFN[d.ef[0]]} por ${Math.round(d.ef[1]/60)||1} min.</i>`:''}${t.length?` <i>${t.join(', ')}.</i>`:''}${d.sp?` Dura ${pzL(d.sp)}.`:''}</p><p>${wh}</p></span></button>`);e.prepend(mi(id));if(r)e.onclick=()=>goRecipe(r);w.append(e)}p.append(w)};
 
 {const o=invDetail;invDetail=function(D,h){o(D,h);const s=G.inv[UI.sel];if(!s)return;const d=IT[s.id],sc=$('.sc',D);if(!d.f)return;for(const b of D.querySelectorAll('.sc p b'))b.textContent=b.textContent.replace(/\+-/g,'-');if(d.f.cu&&sc)$('.it2',sc).after(el(`<p><b>+${d.f.cu} vida aos poucos</b></p>`));if(d.ef&&sc)$('.it2',sc).after(el(`<p><b>${EFN[d.ef[0]]}, por ${Math.round(d.ef[1]/60)||1} min.</b></p>`));if(rawF(s.id)){const b=[...D.querySelectorAll('.ax .kb')].find(b=>b.textContent.trim()==='Comer');if(b){b.textContent='Assar na fogueira';b.onclick=()=>{SFX.play('botao');const f=nearFire(4.2);if(!f)return UI.toast('Chegue perto: Fogueira','fogueira');closePan();prefS(s);asPut(f,s.id)}}}}}
 
@@ -7513,7 +7513,7 @@ let GUG='carne';PAN.guia=p=>{p.className='pg gc';p.append(el('<h2>Guia de alimen
 function efHud(){const E=UI.els;if(!E||!E.hud)return;let e=E.efs;if(!e||!e.isConnected){e=E.efs=el('<div id="efs"></div>');E.hud.append(e);e.addEventListener('click',ev=>{const b=ev.target.closest('[data-e]');if(b)UI.big(IT[G.p.ef[b.dataset.e]?.i||'sopa'].n,EFN[b.dataset.e])});efHud.s=''}const L=Object.entries(G.p.ef||{}),mm=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`,s=L.map(([k,v])=>k+v.i).join();if(s!==efHud.s){efHud.s=s;e.innerHTML=L.map(([k,v])=>`<button class="efi" data-e="${k}" aria-label="${EFN[k]}"><span>${ic(v.i)}</span><b></b></button>`).join('')}L.forEach(([k,v],i)=>{const b=e.children[i];if(!b)return;const t=mm(v.t);if(b.lastChild.textContent!==t){b.lastChild.textContent=t;b.firstChild.style.background=`conic-gradient(#f0c868 ${v.t/v.m*360}deg,#0009 0)`;b.classList.toggle('fim',v.t<15)}})}
 {let hT_=0,last_=null;const o=stepUI;stepUI=function(dt){const c=UI.ctx,T=c&&c.tame&&!c.c.tame?c.tame:null;if(T&&(T!==last_||UI.dirty)){last_=T;FOODS.sort((a,b)=>eats(T,b)-eats(T,a))}o(dt);if(!G)return;const q=G.p.equip;if(q&&rawF(q)&&!GH.id&&!PL.mount&&UI.els.mb&&UI.els.mb.children[1].textContent==='Comer')UI.els.mb.children[1].textContent='Assar';hT_-=dt;if(hT_>0)return;hT_=.08;asHud();efHud()}}
 {const h=HN_.find(h=>h[0]==='comer');if(h)h[1]=()=>G.p.fo<70&&FOODS.some(f=>cnt(f)&&!rawF(f))}
-HN_.push(['assar',()=>rawIn().length>0&&!nearFire(5),'Carne crua não se come. Leve até uma fogueira acesa para assar.',()=>!!nearFire(3)]);
+HN_.push(['assar',()=>rawIn().length>0&&!nearFire(5),'Carne crua dá enjoo. Leve até uma fogueira acesa para assar.',()=>!!nearFire(3)]);
 {const o=start;start=function(g,f){AS.sig='';AS.fk='';efHud.s='-';o(g,f)}}
 
 
@@ -8635,7 +8635,7 @@ function desce(c,dt){const g=Math.max(0,hAt(c.x,c.z));if(c.qx!==undefined){const
  const t=c.tgt;if(t&&!t.isP&&t.ko&&(c.st==='fight'||c.st==='hunt')){c.tgt=null;c.mad=0;if(c.tame)c.st=c.tame.order==='fica'?'stay':'follow';else{c.st='graze';c.rest=8;c.wt=0}}
  if(c.tame||!c.d.ko)return o(c,dt);
  if(c.ko){const tr=c.trust;if(c.fl)desce(c,dt);o(c,dt);if(c.tame||!CR.includes(c))return;if(!c.ko){c.tg=tr*.5;c.tgA=T_();c.sn=0;SFX.at('rosno',c.x,c.z)}else if(c.koT<20&&!c.av){c.av=1;SFX.at('rosno',c.x,c.z);if(c.pd<40)once('vaiAcordar',`${c.d.n} vai acordar. Narcobaga ou outro dardo seguram o sono.`,'narcobaga')}else if(c.koT>26)c.av=0;return}
- const k=c.tor/c.d.ko;if(k<.45)c.tz=0;else{if(!c.tz&&c.sn){c.tz=1;if(c.pd<50){SFX.at('tonto',c.x,c.z);once('tonto',`${c.d.n} está ficando mais lento. Continue soprando dardos.`,'calma')}}}
+ const k=c.tor/c.d.ko;if(k<.45)c.tz=0;else{if(!c.tz&&c.sn){c.tz=1;if(c.pd<50){SFX.at('tonto',c.x,c.z);once('tonto',`${c.d.n} está ficando tonto. Continue até ele dormir.`,'calma')}}}
 
  if(c.zz>T_()&&c.st==='graze'){c.wt=Math.max(c.wt,.5);c.wa=0;c.pose='alert'}
  if(k<.45)return o(c,dt);const r=c.d.r;c.d.r=r*(1-.5*clamp((k-.45)/.55));try{o(c,dt)}finally{c.d.r=r}if(c.spd>.4&&!c.aq)c.yaw+=Math.sin(c.clock*2.6)*.5*k*dt}}
@@ -8653,7 +8653,7 @@ const podeDar=c=>!PL.use&&(c.kt||0)<=T_();
 {const o=step;step=function(dt){o(dt);if(!G||!RUN)return;const q=AL.q;if(!q)return;const c=q.c;if(c.tame||c.dead||!cnt(q.id)||T_()-q.t>6||!UI.ctx||UI.ctx.tame!==c||PL.dead){AL.q=null;return}if(podeDar(c)){AL.q=null;DOMA.da(c,q.id);if(AL.h)AL.q={c,id:q.id,t:T_()+2}}}}
 
 {const o=findCtx;findCtx=function(){const r=o();if(r&&r.tame&&r.l==='Oferecer'&&r.c.ko){const f=comidas(r.c)[0];if(!f)return{i:'pata',l:'O que dar?',c:r.c,tame:r.c,f:()=>openPan('bicho',r.c)};if(IT[f].i!==r.i)return{...r,i:IT[f].i,f:()=>feedC(r.c,f)}}else if(r&&r.tame&&r.l==='Observar'&&r.c.ko)return{...r,l:'O que dar?',f:()=>openPan('bicho',r.c)};return r}}
-const comidas=c=>FOODS.filter(f=>cnt(f)&&eats(c,f)>=.1&&f!=='sopa'&&f!=='estimubaga'&&f!=='narcobaga').sort((a,b)=>eats(c,b)-eats(c,a));
+const comidas=c=>DM40.lista(c).filter(f=>cnt(f)&&eats(c,f)>=.1&&f!=='sopa'&&f!=='estimubaga'&&f!=='narcobaga').sort((a,b)=>eats(c,b)-eats(c,a));
 const faltam=(c,f)=>Math.max(1,Math.ceil((tameNeed(c)-c.trust)/(18*eats(c,f)*(PL.crouch?1.25:1))));
 
 document.head.append(Object.assign(document.createElement('style'),{textContent:`
@@ -8680,8 +8680,8 @@ function sonos(){const E=UI.els;if(SNO.hud!==E.hud){SNO.hud=E.hud;SNO.L=[0,1,2].
  for(const c of V){let s=SNO.L.find(s=>s.c===c)||SNO.L.find(s=>!s.c);if(!s)continue;s.c=c;_v.set(c.x,c.y+(c.alt||0)+topoDe(c),c.z).project(camera);const on=_v.z<1&&Math.abs(_v.x)<1.25&&_v.y>-1.1;if(s.e.hidden===on)s.e.hidden=!on;if(!on)continue;
   const w=17*rm,h=6.6*rm;let x=clamp((_v.x*.5+.5)*W-w/2,6,W-w-6),y=clamp((-_v.y*.5+.5)*H-h,4,H-h-60); for(let k=0;k<5;k++){const z=SNO.z.find(z=>x<z[2]&&x+w>z[0]&&y<z[3]&&y+h>z[1]);if(!z)break;if(z[3]+h<H*.72)y=z[3]+4;else break}
   s.y=s.y0===c.id?s.y+(y-s.y)*.3:y;s.x=s.y0===c.id?s.x+(x-s.x)*.45:x;s.y0=c.id;s.e.style.transform=`translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px)`;
-  const k=c.tor/c.d.ko,a=mun(),fim=c.ko&&c.koT<20,p=c.ko?clamp(c.koT/(c.koM||kM(c))):clamp(k),dz=SONO[a]&&(eqZ()||eqA())?acertos(c.d.ko,a,c.tor):0;
-  const tx=c.ko?fim?`Vai acordar em ${mmss(c.koT)}!`:`Dormindo, ${mmss(c.koT)}`:`${k>=.45?'Tonto':'Sono'} ${Math.floor(k*100)}%${dz?`, ${dz>1?'faltam':'falta'} ${dz} ${a==='calma'?'flecha':'dardo'}${dz>1?'s':''}`:''}`,cl='sno'+(c.ko?fim?' a':' d':k>=.45?' t':''),K=c.id+tx+Math.round(p*60)+Math.round(c.hp/c.mhp*30);
+  const k=c.tor/c.d.ko,a=mun(),fim=c.ko&&c.koT<20,p=c.ko?clamp(c.koT/(c.koM||kM(c))):clamp(k),dm_=!c.ko&&DM40.cai(c.sp)?DM40.mao():'',dz=SONO[a]&&(eqZ()||eqA())?acertos(c.d.ko,a,c.tor):dm_?DM40.golpes(c.d.ko,dm_,c.tor):0;
+  const tx=c.ko?fim?`Vai acordar em ${mmss(c.koT)}!`:`Dormindo, ${mmss(c.koT)}`:`${k>=.45?'Tonto':'Sono'} ${Math.floor(k*100)}%${dz?`, ${dz>1?'faltam':'falta'} ${dz} ${dm_&&!eqZ()&&!eqA()?dm_==='soco'?'soco':'golpe':a==='calma'?'flecha':'dardo'}${dz>1?'s':''}`:''}`,cl='sno'+(c.ko?fim?' a':' d':k>=.45?' t':''),K=c.id+tx+Math.round(p*60)+Math.round(c.hp/c.mhp*30);
   if(s.k!==K){s.k=K;s.e.className=cl;const q=s.e.children;q[0].children[0].textContent=c.d.n;q[0].children[1].textContent=c.nv?'Nível '+c.nv:'';q[1].firstChild.style.width=(p*100).toFixed(1)+'%';q[2].firstChild.style.width=(clamp(c.hp/c.mhp)*100).toFixed(0)+'%';q[3].textContent=tx}}
  for(const t of UI.tags||[]){const v=t.c&&(t.c===perto||V.includes(t.c))?'hidden':'';if(t.e.style.visibility!==v)t.e.style.visibility=v}}
 const tiposDe=()=>eqZ()?['dardo','dardof']:['flecha','flechaf','calma'];
@@ -8692,9 +8692,9 @@ const bt_=(e,k,f)=>{if(e._k!==k){e._k=k;f()}};
  if(on){const a=mun(),n=cnt(a),L=tiposDe().filter(cnt),t=!n?'Fabricar':L.length>1?(z?DRD[a].n:FLE[a]):z?DRD[a].n:FLE[a];bt_(m,a+n+t+L.length,()=>{m.children[0].innerHTML=ic(a);m.children[1].textContent=t;m.children[2].textContent=L.length>1?'⇄ '+n:n;m.classList.toggle('z',!n)});
   if(z){setX(E.mb.children[0],'mbx',ic(n?a:'zarab'));const l=PL.loF&&!PL.lock?'Longe':'Soprar';if(E.mb.children[1].textContent!==l)E.mb.children[1].textContent=l;E.mb.children[2].hidden=false;if(E.mb.children[2].textContent!==n+'')E.mb.children[2].textContent=n;E.mb.style.opacity=PL.zc>T_()?.6:1}}
 
- const c=UI.ctx&&UI.ctx.tame,e=AL.e,F=c&&!c.tame&&!UI.pan&&!PL.dead?comidas(c).slice(0,innerHeight>innerWidth?3:3):null;if(!F||c.st==='flee'){if(!e.hidden){e.hidden=true;AL.k='';AL.h=0}return}
- const nb=c.ko&&cnt('narcobaga'),mast=!podeDar(c);if(!F.length&&!nb){e.hidden=true;AL.k='';return}e.hidden=false;const K=c.id+F.map(f=>f+cnt(f)+faltam(c,f)).join()+'|'+nb+mast+(AL.q&&AL.q.id||'')+(c.koT<20);
- if(K!==AL.k){AL.k=K;e.innerHTML=F.map((f,i)=>{const q=faltam(c,f),h=cnt(f);return`<button data-f="${f}" class="${i?'':'m'} ${mast?'w':''} ${AL.q&&AL.q.id===f?'fi_':''}">${ic(IT[f].i)}<span>${i?'':'Dar '}${i?IT[f].n:IT[f].n.toLowerCase()}<small>${q===1?'Falta 1':'Faltam '+q}, você tem ${h}</small></span></button>`}).join('')+(nb?`<button data-f="narcobaga" class="n ${mast?'w':''}">${ic('narcobaga')}<span>Dormir mais<small>Narcobaga, ${nb}</small></span></button>`:'')}
+ const c=UI.ctx&&UI.ctx.tame,e=AL.e,F=c&&!c.tame&&!UI.pan&&!PL.dead?comidas(c).slice(0,DM40.bt(c)?innerWidth<720?1:2:3):null,bt=F?DM40.bt(c):'';if(!F||c.st==='flee'){if(!e.hidden){e.hidden=true;AL.k='';AL.h=0}return}
+ const nb=c.ko&&cnt('narcobaga'),mast=!podeDar(c);if(!F.length&&!nb&&!bt){e.hidden=true;AL.k='';return}e.hidden=false;const K=c.id+F.map(f=>f+cnt(f)+faltam(c,f)).join()+'|'+nb+mast+(AL.q&&AL.q.id||'')+(c.koT<20)+bt;
+ if(K!==AL.k){AL.k=K;e.innerHTML=F.map((f,i)=>{const q=faltam(c,f),h=cnt(f);return`<button data-f="${f}" class="${i?'':'m'} ${mast?'w':''} ${AL.q&&AL.q.id===f?'fi_':''}">${ic(IT[f].i)}<span>${i?'':'Dar '}${i?IT[f].n:IT[f].n.toLowerCase()}<small>${q===1?'Falta 1':'Faltam '+q}, você tem ${h}</small></span></button>`}).join('')+(nb?`<button data-f="narcobaga" class="n ${mast?'w':''}">${ic('narcobaga')}<span>Dormir mais<small>Narcobaga, ${nb}</small></span></button>`:'')+(bt?`<button data-dm40 class=dm40_>${HIC.x('punho')}<span>Bater<small>${bt}</small></span></button>`:'')}
 
  const em=E.tc.querySelector('em');if(em&&c.ko){const t=c.koT<20?`Vai acordar em ${mmss(c.koT)}!`:`Dormindo por mais ${mmss(c.koT)}`;if(em.textContent!==t)em.textContent=t}}}
 
@@ -8709,9 +8709,9 @@ function linhaD(id,n,x){const h=cnt(id),ok=h>=n,e=el(`<div class="dmr ${ok?'ok':
 function guia(sp,nv,c){const w=el('<div class="dmg"></div>'),d=SP[sp],P=plano(sp,nv,c),ps=(n,t)=>w.append(el(`<p><u>${n}</u><span>${t}</span></p>`)),ou=t=>w.append(el(`<span class="ou">${t}</span>`));
  if(!P){w.append(el(`<span class="no_"><b>Este não pode ser domado.</b> ${sp==='snake'?'A cobra não aceita comida de ninguém, e o dardo não faz efeito nela. Mantenha distância.':'É pequeno demais para fazer companhia. Serve de comida para outros animais e para você.'}</span>`));return w}
  if(P.ko){const L=G.p.lv,g=P.mun.filter(([a])=>a==='dardo'||(a==='dardof'?d.lv>=4:1)),arco=['arcof','arco'].find(cnt);
-  ps(1,`<b>Leve com que fazer dormir.</b> Para o nível ${nv}, uma destas:`);const fz=P.mun.find(m=>m[0]==='dardof'),dz=P.mun[0],cl=P.mun[2];w.append(linhaD('zarab',1));w.append(linhaD('dardo',dz[1]));if(d.lv>=4){ou('ou');w.append(linhaD('dardof',fz[1],L<8&&!cnt('dardof')?'Libera no nível 8. ':''))}ou('ou, de mais longe e com barulho');w.append(linhaD(arco||'arco',1));w.append(linhaD('calma',cl[1]));
+  const dm_=DM40.cai(sp),ko_=P.ko;if(dm_){const n=DM40.golpes(ko_);ps(1,`<b>Dê socos até ele dormir.</b> No nível ${nv}, ${n>1?`uns ${n} socos bastam`:'um soco basta'}. Cajado e tocha também servem, e com o cajado chegue agachado. Depois que ele dorme, continuar batendo mata. Lança e machado matam mesmo acordado.`);ou('ou, de longe')}else ps(1,`<b>Leve com que fazer dormir.</b> Para o nível ${nv}, uma destas:`);const fz=P.mun.find(m=>m[0]==='dardof'),dz=P.mun[0],cl=P.mun[2];w.append(linhaD('zarab',1));w.append(linhaD('dardo',dz[1]));if(d.lv>=4){ou('ou');w.append(linhaD('dardof',fz[1],L<8&&!cnt('dardof')?'Libera no nível 8. ':''))}ou('ou, de mais longe e com barulho');w.append(linhaD(arco||'arco',1));w.append(linhaD('calma',cl[1]));
   ps(2,'<b>Leve a comida certa.</b>');P.com.forEach(([k,n],i)=>{if(i)ou('ou');w.append(linhaD(k,n))});
-  ps(3,`<b>Chegue agachado.</b> A zarabatana alcança ${ZR} metros. Sem ser visto, o primeiro dardo faz mais efeito. ${d.mv==='s'?'Na água você sopra nadando ou montado em um animal marinho.':d.lv>=5?'Prepare para onde fugir: ele corre mais que você até ficar tonto.':d.pk>1?'O resto do bando só percebe se vir você.':''}`);
+  ps(3,dm_?`<b>Chegue andando, sem correr.</b> ${sp==='ranfo'?'Espere ele pousar.':SP[sp].wn?'O bando defende quem apanha: escolha um que esteja afastado.':SP[sp].d==='c'?'Ele morde de volta, mas fraco.':'Correndo, você o espanta.'}`:`<b>Chegue agachado.</b> A zarabatana alcança ${ZR} metros. Sem ser visto, o primeiro dardo faz mais efeito. ${d.mv==='s'?'Na água você sopra nadando ou montado em um animal marinho.':d.lv>=5?'Prepare para onde fugir: ele corre mais que você até ficar tonto.':d.pk>1?'O resto do bando só percebe se vir você.':''}`);
   ps(4,`<b>Quando ele cair, toque em Dar.</b> Dorme uns ${mmss(kM({d}))}${d.mv==='s'?' boiando na superfície':''}. Segure o dedo para continuar dando.`);
   if(P.nar||nv>50){w.append(linhaD('narcobaga',3,'Para dormir mais. '))}}
  else{ps(1,'<b>Este se doma acordado.</b> Leve a comida certa:');P.com.forEach(([k,n],i)=>{if(i)ou('ou');w.append(linhaD(k,n))});ps(2,d.mv==='s'?'<b>Guarde a arma e nade devagar</b> até ele.':d.mv==='w'?'<b>Guarde a arma e agache.</b> Espere ele pousar e chegue devagar.':`<b>Guarde a arma, agache e chegue devagar</b>, sem correr.${d.wn?' Se ele raspar o chão, recue um pouco.':''}`);ps(3,'<b>Toque em Dar</b> até a confiança encher.')}
@@ -8719,11 +8719,11 @@ function guia(sp,nv,c){const w=el('<div class="dmg"></div>'),d=SP[sp],P=plano(sp
 const Tit=c=>`<h3>${c?'Como domar':'Como domar'}</h3>`;
 {const o=PAN.bicho;PAN.bicho=function(p,c){o(p,c);if(!c||c.tame||c.dead||!CR.includes(c))return;const L=p.querySelector('.fi>div');if(!L)return;const t=L.querySelector('.tip');if(t)t.remove();L.append(el(Tit()));L.append(guia(c.sp,c.nv,c))}}
 let DJ=null;const fechaD=()=>{if(DJ){DJ.remove();DJ=null}};
-function abreD(sp,nv){fechaD();const L=CR.filter(c=>c.sp===sp&&!c.tame&&!c.dead&&c.pd<60).sort((a,b)=>a.pd-b.pd),e=DJ=el(`<div class="dlg"><div class="dmD" role="dialog" aria-label="Como domar: ${SP[sp].n}"><div class="ot_">${lvb(SP[sp].lv)}<div><h2>Domar ${SP[sp].n.toLowerCase()}</h2><p>${!SP[sp].fav?'':SP[sp].ko?'Quanto maior o nível, mais dardos e comida.':'Quanto maior o nível, mais comida.'}</p></div></div><div class="ol_"></div></div></div>`);const x=kb(gl('x'),'',fechaD);x.setAttribute('aria-label','Fechar');$('.ot_',e).append(x);const B=$('.ol_',e);let n=nv||(L[0]?L[0].nv:25);
+function abreD(sp,nv){fechaD();const L=CR.filter(c=>c.sp===sp&&!c.tame&&!c.dead&&c.pd<60).sort((a,b)=>a.pd-b.pd),e=DJ=el(`<div class="dlg"><div class="dmD" role="dialog" aria-label="Como domar: ${SP[sp].n}"><div class="ot_">${lvb(SP[sp].lv)}<div><h2>Domar ${SP[sp].n.toLowerCase()}</h2><p>${!SP[sp].fav?'':SP[sp].ko?DM40.cai(sp)?'Selvagem só come dormindo. Este cai no soco.':'Selvagem só come dormindo. Quanto maior o nível, mais dardos e comida.':'Quanto maior o nível, mais comida.'}</p></div></div><div class="ol_"></div></div></div>`);const x=kb(gl('x'),'',fechaD);x.setAttribute('aria-label','Fechar');$('.ot_',e).append(x);const B=$('.ol_',e);let n=nv||(L[0]?L[0].nv:25);
  const pinta=()=>{B.innerHTML='';if(SP[sp].fav){const w=el('<div class="nv_"></div>');for(const k of [...new Set([...(L[0]?[L[0].nv]:[]),10,25,50,90])].slice(0,4)){const b=el(`<button type="button" class="${k===n?'on':''}">${L[0]&&k===L[0].nv?'O daqui: ':'Nível '}${k}</button>`);b.onclick=()=>{SFX.play('aba');n=k;pinta()};w.append(b)}B.append(w)}B.append(guia(sp,n))};pinta();
  for(const q of ['pointerdown','touchstart','touchmove'])e.addEventListener(q,v=>v.stopPropagation(),{passive:true});e.addEventListener('click',v=>{if(v.target===e)fechaD()});root.append(e)}
 {const o=closePan;closePan=function(q){fechaD();return o(q)}}
-{const o=PAN.animais;PAN.animais=function(p,sel){o(p,sel);const E=[...p.querySelectorAll('.be .ft[data-k]')];for(const f of E){const k=f.dataset.k,w=f.parentNode.lastElementChild,b=el(`<button type="button" class="dmB">${SP[k].fav?`${ic(SP[k].ko?'zarab':IT[SP[k].fav].i)}Como domar`:`${gl('x')}Não dá para domar`}</button>`);b.onclick=()=>{SFX.init();SFX.play('botao');abreD(k)};w.append(b)}
+{const o=PAN.animais;PAN.animais=function(p,sel){o(p,sel);const E=[...p.querySelectorAll('.be .ft[data-k]')];for(const f of E){const k=f.dataset.k,w=f.parentNode.lastElementChild,b=el(`<button type="button" class="dmB">${SP[k].fav?`${ic(DM40.cai(k)?'mao':SP[k].ko?'zarab':IT[SP[k].fav].i)}Como domar`:`${gl('x')}Não dá para domar`}</button>`);b.onclick=()=>{SFX.init();SFX.play('botao');abreD(k)};w.append(b)}
  for(const g of p.querySelectorAll('.gl')){const s=g.querySelector('span:last-child');if(s&&/^Caçadores só aceitam/.test(s.textContent))s.textContent='Os perigosos só aceitam comida dormindo: use a zarabatana ou a flecha calmante. Toque em um animal abaixo para ver o passo a passo.'}}}
 
 {const V=(n,o)=>SOM.clip(n,o),S=(f)=>{const c=SFX.ctx;if(!c||c.state!=='running')return 0;f(c.currentTime+.001);return 1};
@@ -8860,7 +8860,7 @@ function corpo(p,M){
  const c=el('<div class="dxc"></div>');for(const [k,t,g] of CATS){const b=el(`<button class="${DPD.cat===k?'on':''}">${gl(g)}<span>${t}</span><small>${k==='meus'?M.length:especies(k).filter(visto).length+'/'+especies(k).length}</small></button>`);b.onclick=()=>{SFX.init();SFX.play('aba');DPD.cat=k;drawPan(1)};c.append(b)}p.append(c);
  if(DPD.cat!=='meus'){const z=el('<div class="dxz"></div>'),add=(h,on,k,f,st)=>{const b=el(`<button class="${on?'on ':''}${k}" style="${on&&st||''}">${h}</button>`);b.onclick=()=>{SFX.play('item_toca');f();const x=$('.dxz',UI.pan).scrollLeft;drawPan();const q=$('.dxz',UI.pan);if(q)q.scrollLeft=x};z.append(b)};add('Todos',!DPD.fd&&!DPD.fp,'',()=>{DPD.fd='';DPD.fp=0});const D=[...new Map(Object.values(SP).map(d=>dieta(d)).map(q=>[q[0],q]))].map(q=>q[1]);for(const [n,i] of D)add(ic(i)+n,DPD.fd===n,'',()=>{DPD.fd=DPD.fd===n?'':n});for(let l=1;l<6;l++)add(l,DPD.fp===l,'n_',()=>{DPD.fp=DPD.fp===l?0:l},'background:'+LVC[l]);p.append(z)}
  const g=el('<div class="dxg"></div>');
- if(DPD.cat==='meus'){if(!M.length){const v=el(`<div class="dxv"><b>Você ainda não domou nenhum animal.</b><p class="mut">Comece por um manso: agache, guarde a arma e ofereça a comida que ele gosta. Veja em Terra quem é manso e o que cada um come.</p></div>`);v.append(kb('Ver animais da terra','or',()=>{DPD.cat='terra';drawPan(1)}));p.append(v);return}
+ if(DPD.cat==='meus'){if(!M.length){const v=el(`<div class="dxv"><b>Você ainda não domou nenhum animal.</b><p class="mut">Comece por um dodô: dê socos até ele dormir e ofereça frutas. Os maiores dormem com dardo ou flecha calmante. Veja em Terra o que cada um come.</p></div>`);v.append(kb('Ver animais da terra','or',()=>{DPD.cat='terra';drawPan(1)}));p.append(v);return}
   p.append(seusAnimais(DPD.sel));return}
  else{const E=especies(DPD.cat).filter(sp=>!DPD.fd&&!DPD.fp||visto(sp)&&passa(sp));if(!E.length)p.append(el('<p class="mut">Nenhum descoberto com esse filtro.</p>'));for(const sp of E)g.append(cartao(sp))}
  p.append(g)}
@@ -8894,7 +8894,7 @@ function ficha_(p,sp,c){p.classList.add('dxf');UI.pan.classList.remove('fc');if(
  const R=regsOf(sp);if(R.length)q.append(el('<h3>Onde vive</h3>'),el(`<p class="l">${lista_(R)}. ${ecoFrase(sp)}</p>`));
  if(d.fo&&!SO)q.append(el('<h3>O que os fósseis dizem</h3>'),el(`<p class="l">${d.fo}</p>`));
  q.append(el('<h3>Montaria</h3>'),el(`<p class="l">${!d.ride?'Não dá para montar.':d.ride.fly?'Dá para montar e voar, com sela.':d.ride.sw?'Dá para montar e nadar, com sela.':'Dá para montar, com sela.'}</p>`));
- if(!c){q.append(el('<h3>Como domar</h3>'));if(!d.fav)q.append(el('<p class="l">Este não dá para domar.</p>'));else{const f=IT[d.fav].n.toLowerCase();q.append(el(`<ol class="dxn">${(d.ko?[temDoma()?'Acerte dardos da zarabatana ou flechas calmantes até ele dormir.':'Acerte flechas calmantes até ele dormir.',`Ofereça ${f} enquanto ele dorme, até encher a confiança.`,'Se ele acordar antes, afaste-se e tente de novo.']:['Guarde a arma, agache e chegue devagar.',`Ofereça ${f} até encher a confiança.`]).map(t=>`<li>${t}</li>`).join('')}</ol>`));if(temDoma()){const w=el('<div class="dxd"></div>');w.append(kb('Ver o passo a passo','',()=>DOMA.abreD(sp)));q.append(w)}}}
+ if(!c){q.append(el('<h3>Como domar</h3>'));if(!d.fav)q.append(el('<p class="l">Este não dá para domar.</p>'));else{const f=IT[d.fav].n.toLowerCase();q.append(el(`<ol class="dxn">${(d.ko?[DM40.cai(sp)?'Dê socos ou pancadas de cajado até ele dormir. Dardo e flecha calmante também servem.':temDoma()?'Acerte dardos da zarabatana ou flechas calmantes até ele dormir.':'Acerte flechas calmantes até ele dormir.',`Ofereça ${f} enquanto ele dorme, até encher a confiança.`,'Se ele acordar antes, afaste-se e tente de novo.']:['Guarde a arma, agache e chegue devagar.',`Ofereça ${f} até encher a confiança.`]).map(t=>`<li>${t}</li>`).join('')}</ol>`));if(temDoma()){const w=el('<div class="dxd"></div>');w.append(kb('Ver o passo a passo','',()=>DOMA.abreD(sp)));q.append(w)}}}
  q.append(el('<h3>O que deixa</h3>'),el(`<div class="dxq">${Object.keys(d.drop||{}).filter(k=>IT[k]).map(k=>chipIt(k)).join('')}</div>`))}
 PAN.dino=function(p,a){if(a&&a.dx&&SP[a.dx])return ficha_(p,a.dx);if(a&&a.tame&&!a.dead&&CR.includes(a))return ficha_(p,a.sp,a);UI.pa=null;if(UI.pan)UI.pan.classList.add('fc');solta();lista(p)};
 {const o=drawPan;drawPan=function(top){if(UI.pan){UI.pan.classList.toggle('dxo',!!PALCO[UI.pk]);if(!PALCO[UI.pk])solta()}return o(top)}}
@@ -9055,7 +9055,7 @@ function nutCome(id,t){const p=G.p,z=nutri(id,t);if(!z.k)return z;const f=Math.m
 .gn.nug{color:#f2cf7a}.efi.nue .i{color:#f0c868}`;document.head.append(s)}
 
 const nutP=k=>`<i class="nup" role="img" aria-label="${NUT.n[k]}">${[1,2,3].map(j=>ic('folego').replace(/class="i/,j>k?'class="i z':'class="i')).join('')}</i>`;
-const nutX=(id,z)=>z.k?`+${z.f} de estamina na hora e energia por ${nutT(z.d)}.`:rawF(id)?'Crua não alimenta. Asse primeiro.':IT[id].g==='rac'?'Feita para os animais.':'Quase não alimenta.';
+const nutX=(id,z)=>z.k?`+${z.f} de estamina na hora e energia por ${nutT(z.d)}.`:rawF(id)?'Crua não dá energia. Asse primeiro.':IT[id].g==='rac'?'Feita para os animais.':'Quase não alimenta.';
 
 const nutLinha=id=>{if(!IT[id]||!IT[id].f)return'';const z=nutri(id);return` <b>${nutP(z.k)}${NUT.n[z.k]}: ${nutX(id,z).replace(/^F/,'f').replace(/^Q/,'q')}</b>`};
 {const o=invDetail;invDetail=function(D,h){o(D,h);const s=G.inv[UI.sel];if(!s||!IT[s.id].f)return;const sc=$('.sc',D);if(!sc||$('.nut_',sc))return;const z=nutri(s.id,(iguais(s)[0]||s).t),velha=z.q<.9&&nutBase(s.id)>0;
@@ -11767,7 +11767,7 @@ function cuidados(c){const w=el('<div></div>');PAN.animais(w,c);const e=$('.an',
 const curto=b=>[...b.childNodes].filter(n=>n.nodeType===3).map(n=>n.data).join('').trim(),miudo=b=>{const s=b&&$('small',b);return s?s.textContent.trim():''};
 function linha(c){const T=c.tame,[k,t]=estado(c),n=EVO.livreT(T),b=H(`<button class="§li ${c===D.sel?'on':''}" aria-pressed="${c===D.sel}"><span class="§fo"><i></i></span><span class="§tx"><b><span></span>${n?`<u aria-label="${n} pontos para usar">${ir('estrela')}${n}</u>`:''}</b><p>${c.d.n}, nível ${T.nv||c.nv||1}</p><p class="§es ${k}${ouve(c)?'':' lg'}">${ir(EST[k]||'pata')}${t}<em>${metros(c)}</em></p></span><span class="§mb"><span>${ir('saude')}${brr(c.hp/c.mhp,'#d9402f')}</span><span>${ir('comida')}${brr(T.food/100,'#e79a3c')}</span></span></button>`);q('.§tx b span',b).textContent=T.name;b.onclick=()=>{if(c===D.sel)return;SFX.init();SFX.play('item_toca');D.sel=DPD.sel=c;drawPan()};retrata($('i',b),c.sp,c.model||c.sp,1);return b}
 function seus(p){const L=meus(),M_=H('<div class="§ma"></div>');p.append(M_);D.tela='seus';cnv('floresta');
- if(!L.length){semAnimal();D.sel=null;const v=H(`<div class="§pn" style="flex:1;background:var(--b1);display:grid;overflow-y:auto"><div class="§va"><b>Você ainda não domou nenhum animal.</b><p>Comece por um manso: agache, guarde a arma e ofereça a comida que ele gosta. Veja em Terra quem é manso e o que cada um come.</p></div></div>`);q('.§va',v).append(kb('Ver animais da terra','or',()=>{DPD.cat='terra';drawPan(1)}));M_.append(v);return}
+ if(!L.length){semAnimal();D.sel=null;const v=H(`<div class="§pn" style="flex:1;background:var(--b1);display:grid;overflow-y:auto"><div class="§va"><b>Você ainda não domou nenhum animal.</b><p>Comece por um dodô: dê socos até ele dormir e ofereça frutas. Os maiores dormem com dardo ou flecha calmante. Veja em Terra o que cada um come.</p></div></div>`);q('.§va',v).append(kb('Ver animais da terra','or',()=>{DPD.cat='terra';drawPan(1)}));M_.append(v);return}
  if(!D.sel||!L.includes(D.sel))D.sel=DPD.sel&&L.includes(DPD.sel)?DPD.sel:L[0];cnv(D.cena(D.sel.sp));const c=D.sel,T=c.tame,o=cuidados(c),l=H('<div class="§ls §pn"></div>'),de=H('<div class="§de §pn"></div>');DPD.sel=c;
  for(const a of L)l.append(linha(a));if(o.pv){const w=H('<div class="§pv"><h3>Perto de você</h3></div>');w.append(...o.pv.children);l.append(w)}
 
@@ -12206,6 +12206,101 @@ ${H} #dxb.fe39_:before{content:attr(data-f);position:absolute;right:-.5rem;top:-
 
 
 
+const IC40={hud:[],i:[],gl:[],pi:[]};{
+const s=(d,w=5)=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,f=d=>`<path d="${d}" fill="currentColor"/>`,c=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor"/>`,g=(t,x)=>`<g transform="${t}">${x}</g>`;
+
+const m=(a,b)=>{const k='hi'+(++HIC.n);return`<mask id="${k}" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><path fill="#fff" d="M0 0h48v48H0z"/><g color="#000">${b}</g></mask><g mask="url(#${k})">${a}</g>`};
+
+const frente=(a,b,orla)=>m(a,orla)+b;
+
+const punho=m(f('M9 20.500C9 16.500 11 14 14.300 14c1.300-3 6.300-3.800 8.300-1 2.200-2.500 6.700-2 8 1 2.700-1 5.900.3 6.500 3.300 2.700.7 3.900 3 3.700 6.200-.3 5.500-2 8.500-4.500 11.500v6.500c0 1.500-1 2.500-2.500 2.500H19c-1.500 0-2.500-1-2.500-2.500V36c-5-4-7.500-9-7.500-15.500z'),s('M17 16.500v7M24 16v7M31 17.500v6',2.600)+s('M12.500 28c6-2.300 12-2.500 16.300-1.200 2.700.9 2.400 4-.4 4.200l-7 .5',2.600));
+const palma=m(f('M4 31.500c0-1.200.8-2 2-2h3.500V44H6c-1.200 0-2-.8-2-2zM12.500 30.800c4-2.800 8.300-2.900 12.200-1l5 2.400c1.900.9 2.500 2.500 2 4l6.700-4c3.500-2 6.900 1.900 4 4.800C37.800 41.500 32 44.500 25.500 44.500c-4.700 0-8.500-.5-13-1.500z'),s('M31.500 36.300c-.7 1.500-2 2-3.500 2h-6.500',2.4));
+const folha=(x,y,r,z=1)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${z})" d="M0 1C-7.500-3-8.500-13 0-21 8.500-13 7.500-3 0 1z" fill="currentColor"/>`;
+const mao=s('M15.300 26 13.300 12.300',5.4)+s('M22.300 24 22 7',5.4)+s('M29.300 24 30.700 9',5.4)+s('M35.300 27 38.300 15',5)+s('M17 35.500 7.300 27',5.4)+f('M12.600 24.500h25.200c.6 6.500-1.300 12-4.800 15.500-1.700 2.200-3.700 3.500-7 3.500h-4c-3 0-5-1.300-6.700-3.500-3-4-3.700-10-2.700-15.500z');
+
+const maca=m(f('M17 20c-2.700-2-6.300-2.300-9-.2C4 22.800 4 30.500 6.700 36.500 8.800 41 11.500 44 17 44s8.200-3 10.300-7.500C30 30.500 30 22.800 26 19.800c-2.700-2.100-6.300-1.800-9 .2z'),s('M9.300 26.500c-.5 3.500.3 7 2.200 10',2.800))+s('M17 19.500c0-4 .8-7 3-9.500',3.400)+f('M20 15.500c1-5 5.500-8 12-7-1.200 5.800-6.200 8.500-12 7z');
+const pernil=m(f('M29.500 5C38.300 2.900 45.300 9.700 43.200 18.500c-2 8.300-10.200 12.800-17.900 13.200-3.400.2-5.800.6-7.500-1.100s-1.300-4.100-1.100-7.500C17.100 15.400 21.200 7 29.500 5z'),s('M34.500 10.500c3 1.500 4.300 4.300 3.700 7.700',2.8))+s('M17 31 11.500 36.500',5.600)+c(8.300,35,3.900)+c(13,39.700,3.900);
+const PESSOA=5.2;
+Object.assign(IC40,{D:{
+
+ agachar:c(30,9.300,PESSOA)+s('M25.500 19.500 19 27.500',8.400)+s('M20 28.500 33.500 27.500V41.500h5',6)+s('M19 29.500 18.500 40.300H7.500',6)+s('M27 20.500l5 1.500 6.500-4',4.200),
+ sentar:c(18,9.700,PESSOA)+s('M17 20.500 16 32',8.400)+s('M16 33.500 29 27.500 36.500 36.500h3',6)+s('M15.500 21.500 7 34.500',4.200)+s('M5 43h38',3.400),
+ deitar:g('translate(0 -4.500)',c(9.300,27,PESSOA)+s('M19 31.500h11',8.400)+s('M30 32 36.500 23 41.500 33',6)+s('M5.700 42.300h36.600',3.400)),
+ levantar:c(16,9.700,PESSOA)+s('M16 21v9',9)+s('M13.700 31 12.700 41.500M18.300 31 19.300 41.500',5)+s('M11 20.500 8 30M21 20.500l3 9.500',4)+s('M36.500 41V13M29.500 19.500l7-7 7 7',5),
+ correr:c(31,8.700,PESSOA)+s('M27 18.500 21.500 28.500',8.400)+s('M22 29.500l8 4-2 8.500M20.500 30 15.500 36.500H7',5.600)+s('M25 17.500 16.500 19l-3.500 6M29 20l5 5 6-2',4.200),
+
+ apito:g('translate(1.300 2.500) scale(.95) rotate(-12 24 26)',m(f('M17.500 17H41c1.500 0 2.500 1 2.500 2.500V26c0 1.500-1 2.500-2.500 2.500H30.300A13 13 0 1 1 17.500 17z'),c(17.500,30,5)+f('M25 15.500h5.500l-3.500 7.500h-4z'))+c(17.300,30.500,2)+s('M29 10.500 27.500 6M35.500 9.500 36.500 5M41.300 11.500 44 8.500',3.400)),
+
+ carne:pernil,tcarne:pernil,
+ tfruta:g('translate(1.500 2.600) scale(.93)',frente(g('rotate(24 34 26)',m(f('M33.500 45c-4-6-7.500-13.500-7.500-19.500 0-3.500 3-6 7.500-6s7.500 2.500 7.500 6c0 6-3.500 13.500-7.500 19.500z'),s('M42 27h-5M41 34h-4.500',2.400))+s('M33.500 18V8.500M30 18 27.300 11.500M37 18l2.700-6.500',4)),g('translate(0 8.200) scale(.82)',maca),`<g stroke="#000" stroke-width="6" stroke-linejoin="round">${g('translate(0 8.200) scale(.82)',maca)}</g>`)),
+ peixe:m(f('M4 24.500C11 11 24.500 10.500 33 20l8-6.500c1.500-1.200 3.300 0 2.800 1.800-1.500 6-1.500 12.400 0 18.400.5 1.800-1.300 3-2.800 1.800L33 29C24.500 38.500 11 38 4 24.500z'),c(13.500,22,2.600)+s('M21.500 17.500c2.500 4.500 2.500 9.500 0 14',2.600)),
+ tmista:frente(g('translate(49.500 0) scale(-.8 .8)',pernil),g('translate(1.500 16.500) scale(.63)',maca),`<g stroke="#000" stroke-width="7.600" stroke-linejoin="round">${g('translate(1.500 16.500) scale(.63)',maca)}</g>`),
+ mao:mao,
+ punho:punho,
+
+ bater:g('translate(6.500 2.500) scale(.95)',punho)+s('M4.700 25C5.200 17.500 9 11 15 7M4.700 35.500 4.600 33',3.600),
+ pegar:palma+s('M25 23.500V6.500M17.500 13.500 25 6l7.500 7.500',5),
+ colher:palma+s('M25 26V16',3.600)+folha(25,18.500,0,.72)+folha(24.500,25.500,-60,.68)+folha(25.500,25.500,60,.68),
+ cuidar:palma+f('M25 26.500C17 20.500 13.300 16.800 13.800 11.800 14.500 6 21.500 5 25 10c3.500-5 10.500-4 11.200 1.800.5 5-3.200 8.700-11.200 14.700z'),
+ galho:g('translate(.6 1) scale(.95)',s('M7 41 33 15',5.6)+s('M18.500 29.500 16 17.500M26 22l11 3',4.200)+folha(16.500,20,-14,.68)+folha(32,16,45,.68)+folha(34.500,24.400,103,.5)),
+ pular:f('M24 4c1 0 2 .5 2.800 1.300l10.200 11c1.800 2 .6 4.700-2.100 4.700H30.500v8.500c0 2-1 3-3 3h-7c-2 0-3-1-3-3V21h-4.400c-2.700 0-3.900-2.700-2.100-4.700l10.200-11C22 4.500 23 4 24 4z')+s('M10.500 41.500c7.500-4.300 19.500-4.300 27 0',4.200),
+ voar:f('M24 7.500c1.300 0 2.200 1 2.500 2.400l1 5.200c4.300-3.500 9.500-4.300 16.800-2.500-3.800 1.500-6 4.200-6.800 8.700-3.500-.9-6 .2-7.500 3.300-1.300 2.600-2.700 3.800-3.800 4.400L24 34l-2.200-5c-1.100-.6-2.500-1.800-3.800-4.400-1.500-3.100-4-4.200-7.500-3.300-.8-4.500-3-7.200-6.800-8.700C11 10.800 16.200 11.600 20.500 15.100l1-5.200c.3-1.400 1.200-2.400 2.500-2.400z')+s('M16.500 43 24 37.500l7.500 5.500',4),
+ sela:m(s('M10.700 7 13 13.500',5)+f('M8.700 13c2-1.700 5-1.500 6.700.3 2.300 2.500 5.400 3.700 9 3.700 6 0 10-3.500 12.300-10.300.9-2.600 5.400-2.600 6.300.2 1.800 6.200 1.300 13.600-1.300 18.800-1 2-2.700 2.900-4.900 2.900H11.500c-2.600 0-4.300-1.200-5.200-3.700C5 21 5.500 16 8.700 13z'),s('M9.500 21.800c9.500 3.200 20.500 2.800 29.500-1.800',2.6)+f('M18.800 25.500h10.500V31H18.800z'))+s('M24 26.800v7',4.6)+s('M17.600 42.300h12.800c0-5-2.200-8.300-6.400-8.300s-6.400 3.300-6.400 8.300z',3.8),
+ regador:m(f('M16 19h16c2 0 3 1 3 3V39c0 3-2 5-5 5H18c-3 0-5-2-5-5V22c0-2 1-3 3-3z'),s('M19 26.500h10',2.600))+s('M14.500 36 8 21.500',4.600)+s('M4.700 23.500 12 19.300',4.600)+s('M19 14.500c2-8.500 18-10 22.500 2.500C43.700 23.500 40.500 29 37 31.500',4.200),
+ ver:frente(m(f('M4 21C12.500 6.500 35 6.500 44 21 35 35.500 12.500 35.500 4 21z'),c(24,21,8.300))+c(24,21,4.300),s('M32.500 25.500a6.800 6.800 0 1 0 0 13.600 6.800 6.800 0 0 0 0-13.600z',3.800)+s('M37.800 37.500 42.500 42.500',4.600),c(32.500,32.300,11.700)+s('M37.800 37.500 43 43',10)),
+ arco:s('M16 5.500C31 8 41 18 42.500 32.500',5)+s('M16 5.500 42.500 32.500',2.200)+s('M6 42 33 15',4)+f('M41.500 6.500 39 17.500c-.3 1.200-1.500 1.500-2.400.7l-6.800-6.800c-.8-.9-.5-2.100.7-2.400z')+s('M12.500 35.500l-7-1.500M12.500 35.500l1.500 7',3.400),
+ zarab:s('M8 40.500 28 20.500',7.400)+s('M5.700 35.700l6.800 6.800',3.800)+s('M34 14l4-4',4)+f('M44 4l-2 8.500L35.500 6z')+s('M28 9.500l1.500-3M38.500 20l3-1.500',3.400),
+ tocha:m(f('M25 3.500c.8 5.500 9.700 9 9.700 16.500 0 5-4 8.500-9.700 8.500S15.300 25 15.300 20c0-4.300 2.700-6 4.200-9.700 1.200 1.600 2 2.200 3 2.700C22 9 23 6 25 3.500z'),f('M25.300 17c2.700 2.400 3.700 4 3.700 5.800 0 2-1.600 3.200-3.700 3.200s-3.700-1.200-3.700-3.200c0-1.800 1.400-3 3.700-5.800z'))+f('M17.500 31h15l-2 5.500h-3L26.800 42c-.2 1.300-1 2-2 2s-1.800-.7-2-2l-.6-5.500h-2.700z'),
+ machado:s('M11.500 42 31 9.500',5.200)+m(f('M20.500 9C27 1.800 39.500 3.500 44 16.500c.4 1.200-.4 2-1.500 1.900-5-.3-8.300 2-10 7.300-.4 1.200-1.500 1.500-2.500.8C24 22 20.500 15.500 20.500 9z'),s('M40.500 14.500C35.500 14 31.500 17 29.500 22',2.200)),
+ picareta:s('M12 42.500 28.500 12',5.200)+f('M6.500 14.200C15 2.700 34.500 2 43.700 20.200c.6 1.300-.7 2.300-1.800 1.400C34 15 28 13.300 21.500 13.700c-5 .3-9.500 1.300-13.300 2.200-1.700.4-2.600-.5-1.700-1.700z'),
+ lanca:s('M6.500 41.500 26.500 21.500',5)+f('M43.500 4.500 38.800 20c-.5 1.700-1.800 2.300-3.300 1.400-4-2.300-6.800-5.200-8.800-8.800-.9-1.500-.4-2.800 1.200-3.300z')+s('M20.500 19.500l8 8',4.400),
+ foice:s('M11.500 42.500 17.500 29.500',5.800)+f('M14.300 25.500C12.500 11.500 25 1 43 8.300c1.200.5 1 1.800-.3 1.900C31.500 11 25.300 17.500 25.300 27.500c0 1.300-1 2.300-2.300 2z'),
+ martelo:s('M12 42.500 25.800 23',5.600)+f('M17.500 9.500c1.200-2.200 3.500-3 5.700-1.800l17.300 9.700c2.200 1.200 2.800 3.500 1.600 5.500L38.800 29c-1.200 2-3.300 2.500-5.400 1.300L16 20.500c-2.100-1.200-2.700-3.300-1.600-5.300z'),
+ cajado:s('M20.500 42V19c0-6 4-10.500 9.500-10.500s9 4 9 8.500-3.300 7-6.300 7-5-2-5-4.300',5.400),
+ vara:s('M7 42 32 6.500',5)+s('M32 6.500c6.500 5 8 14 7.700 25.500 0 7.500-9.200 7.500-9.200.5',3.400),
+ fogo:m(f('M25.500 4c1.500 7 12.500 12.500 12.500 25 0 9-6 15-14 15s-14-6-14-15c0-6.500 4-9.500 6-14 1.500 3.200 2.700 4.700 4.700 5.700C20.500 14 21.700 8.500 25.500 4z'),f('M24.500 25.500c4.300 4 6 6.500 6 9.500 0 3.500-2.700 6-6.300 6S18 38.500 18 35c0-3.300 3-5.300 6.500-9.500z')),
+ cama:s('M6.300 9v32',4.800)+c(15,23.300,4.600)+f('M22.500 18.500h13c5 0 8.500 3.500 8.500 8.500v2.500H22.500z')+f('M6 32h38v8.600a2.400 2.400 0 0 1-4.800 0V37.500H6z'),
+ banco:c(21,9.500,PESSOA)+s('M20 20.500V29',8.4)+s('M20.500 31.500H32.500V41.500h5',6)+s('M8 17.500V42M8 38.500h15.500V42',4.2),
+ cruz:`<path d="M19.500 7h9v12.500H41v9H28.500V41h-9V28.500H7v-9h12.500z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>`,
+ x:s('M9 9l30 30M39 9 9 39',6),
+ }});
+
+const AJ={punho:[-.9,-3.6,1.14],voar:[0,-2.1,1],levantar:[-2,0,1],temp:[-3,0,.92],cuidar:[0,-1.7,1],garra:[-1.6,.5,1],bau:[0,0,1.08],muda:[-.5,-2.3,1],machado:[-2.3,-.6,1],martelo:[-2,-2,1.02],foice:[-2.2,-1.6,1],pa:[0,0,.95],cajado:[-5.700,-1.2,1],tfruta:[-1.1,-2.7,1],ver:[0,-3,1],tmista:[-1,0,.97],peixe:[0,-.4,.98],deitar:[-.4,-3.5,.98],bater:[-.3,1.6,.93]};
+for(const k in AJ){const [x,y,z]=AJ[k],d=IC40.D[k]||HIC.d[k];IC40.D[k]=g(`translate(${24+x} ${24+y}) scale(${z}) translate(-24 -24)`,d)}
+IC40.D.tpeixe=IC40.D.peixe;Object.assign(HIC.d,IC40.D);IC40.hud=Object.keys(IC40.D);
+
+const meio=x=>g('scale(.5)',x),fo=(d,x='')=>`<path fill-rule="evenodd" d="${d}" fill="currentColor"${x}/>`,D=IC40.D;
+const API='M8.700 8.500H20.500c.8 0 1.300.5 1.300 1.300V13c0 .8-.5 1.300-1.300 1.300H15.200A6.500 6.500 0 1 1 8.700 8.500z',APJ='M12.600 7.800h2.700l-1.700 3.700h-2z';
+const API1='M8.700 8.500H12.300L11.200 11.500h2L14.700 8.500H20.500c.8 0 1.300.5 1.300 1.300V13c0 .8-.5 1.300-1.300 1.300H15.200A6.500 6.500 0 1 1 8.700 8.500zM8.700 12.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z';
+IC40.I={agachar:meio(D.agachar),descansar:meio(D.sentar),deitar:meio(D.deitar),levantar:meio(D.levantar),correr:meio(D.correr),mao:meio(D.mao),lanca:meio(D.lanca),picareta:meio(D.picareta),martelo:meio(D.martelo),foice:meio(D.foice),vara:meio(D.vara),cajado:meio(D.cajado),
+ apito:fo(API1)+meio(s('M31 11 30 5.500M37.500 11 39.500 6',3.400)),
+ fruta:fo('M12 8.300C10.300 7 8 6.900 6.300 8.200c-2.500 2-2.500 6.800-.8 10.500 1.300 2.800 3 4.600 6.500 4.600s5.200-1.800 6.500-4.600c1.700-3.700 1.700-8.500-.8-10.500C16 6.900 13.700 7 12 8.300zM7.300 12.200c.8-.2 1.300.2 1.200 1-.3 2 .1 3.900 1.100 5.500.4.700.1 1.300-.6 1.300-.5 0-.8-.3-1-.6-1.100-1.900-1.600-4.200-1.300-6.400.1-.4.300-.7.600-.8z')+meio(s('M24 15c0-4 .7-7 2.700-9.500',3.400))+fo('M14 6.100c.4-2.600 2.900-4.300 6.400-3.900-.5 3.100-3.100 4.600-6.400 3.900z'),
+ legume:g('rotate(38 12 13)',fo('M12 23.500c-2.200-3-4.200-7-4.200-10 0-1.900 1.600-3.200 4.200-3.200s4.200 1.300 4.200 3.200c0 3-2 7-4.200 10z')+meio(s('M24 18V6M20 18 16 8M28 18l4-10',4))),
+ carne:fo('M14.750 2.500C19.150 1.450 22.650 4.850 21.600 9.250c-1 4.150-5.100 6.400-8.950 6.600-1.700.1-2.900.3-3.750-.55s-.65-2.050-.55-3.750C8.550 7.700 10.600 3.500 14.750 2.500zM17.300 4.800c-.7-.2-1.200.6-.6 1.100 1.200.8 1.700 1.700 1.600 3 0 .9 1.200 1 1.300.1.300-1.800-.5-3.300-2.300-4.200z')+meio(s('M17 31 11.500 36.500',5.600)+c(8.300,35,3.900)+c(13,39.700,3.900)),
+ peixe:fo('M2 12.200c3.500-6.700 10.200-7 14.500-2.200l4-3.200c.7-.6 1.600 0 1.400.9-.8 3-.8 6.200 0 9.200.2.900-.7 1.500-1.400.9l-4-3.300C12.200 19.200 5.500 19 2 12.200zM6.800 9.700a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600z'),
+ sela:meio(s('M10.700 7 13 13.500',5)+f('M8.700 13c2-1.700 5-1.500 6.700.3 2.300 2.500 5.400 3.700 9 3.700 6 0 10-3.500 12.300-10.300.9-2.600 5.400-2.600 6.300.2 1 3.400 1.300 7.200.8 10.800-10.500 4.700-26 5.700-37.900 1.700.4-2.400 1.300-4.700 2.800-6.400z')+f('M5.600 23.300c4 1.300 8.200 2.100 12.400 2.400V29h-6.500c-2.600 0-4.300-1.200-5.200-3.700zM30.500 25.700c4-.5 8-1.500 11.800-2.900l-.6 3.300c-1 2-2.700 2.900-4.900 2.900h-6.300z')+s('M24.200 26.800v7',4.600)+s('M17.700 42.300h13c0-5-2.200-8.300-6.500-8.300s-6.500 3.300-6.500 8.300z',3.800)),
+ erva:meio(D.muda)};
+IC40.i=Object.keys(IC40.I);Object.assign(I,IC40.I);
+
+IC40.G={fab:'M13.800 3.300 20.700 10.200 17.300 13.600 10.400 6.700zM13.600 10.400 4.500 19.500',equ:'M4.500 20 14.200 7.300M12.200 5.300c3.300-2.900 7.800-1.500 9.300 4.200-3-.2-5 .9-6.100 3.900-2.100-1.600-3.300-4.300-3.200-8.100z',
+ vo:'M4.500 12.500h15l-1 8h-13zM7.500 12.500c0-6 2-9 4.500-9s4.500 3 4.500 9M4.900 15.700c4 1.700 10.200 1.700 14.200 0',vi:'M2.500 9h19M7 9h10v5.500c0 2.300-1.500 4-4 4h-2c-2.500 0-4-1.700-4-4zM7 12.700h10',vb:'M7.500 3.500h6.300v8.300c0 1.700 6 1.700 6.200 5.200v3.500H7.500zM7.500 17.300H20M7.500 7h6.300',vg:'M4.500 5c4.500 2.400 10.500 2.400 15 0l-1.200 4.200L12 20 5.700 9.200zM5.700 9.200c4 1.900 8.600 1.900 12.600 0',
+ vm:'M7.500 16.700 4.200 12c-.9-1.400.9-2.700 2-1.500l1.300 1.400V6a1.300 1.300 0 0 1 2.600 0v4.500V4.700a1.300 1.300 0 0 1 2.700 0v5.800V5.700a1.300 1.300 0 0 1 2.600 0v5.500V8.500a1.200 1.200 0 0 1 2.500 0v4c0 1.800-.5 3-1.400 4.200v3.800H7.500zM7.500 16.700h9',terra:'M2.500 19.500 9 7.500l4.200 7.300 2.300-3.500 6 8.200z'};
+IC40.gl=Object.keys(IC40.G);Object.assign(GLP,IC40.G);
+
+const h=d=>d.replace(/-?\d*\.?\d+/g,n=>+(n*.5).toFixed(3)),PE=PC.sk,CA=PC.te,CL=PC.br,cab=(x,y)=>[[_c(x,y,2.900),PE],[`M${x-2.900} ${y+.3}C${x-3.500} ${y-2.500} ${x-1.500} ${y-3.600} ${x+.5} ${y-3.500}c1.800.1 2.800 1.100 2.800 2.300-2-.3-3.300.1-4 1.900z`,PC.db]],REL=['M2.500 21.700h19',PC.gr,2.200];
+IC40.P={agachar:[['M2 22.200h20',PC.gr,1.900],[h('M19 29 18.500 39H8'),shade(CL,.8),3.200],[h('M20 28.500 33.500 27.500V39.500h5'),CL,3.200],[h('M25.500 19 19.500 27'),CA,4.500],[h('M27 20.500l5 1.500 6.500-4'),PE,2.200],...cab(15,4.700)],
+ descansar:[REL,[h('M15.500 21.500 7.500 34'),shade(PE,.86),2.200],[h('M16 33 29 27.500 36.500 36.500h3'),CL,3.200],[h('M17 20.500 16 32'),CA,4.500],...cab(9,4.900)],
+ deitar:[['M2.500 18.700h19',PC.gr,2.200],[h('M30 28.500 36.500 19.500 41.500 29.500'),CL,3.200],[h('M19 28.500h10.500'),CA,4.500],[h('M20.500 25.500l7 2.500'),PE,2],...cab(4.700,11.900)],
+ levantar:[REL,[h('M11.500 21 9 30M20.500 21l2.500 9'),PE,2.200],[h('M13.700 30 12.700 40M18.300 30 19.300 40'),CL,2.900],[h('M16 21v8'),CA,5],...cab(8,4.900),['M18.200 5.200l4.200 4.700h-2.600v8.300h-3.200V9.900H14z',PC.ye]],
+ correr:[[h('M20.500 30 15.500 36.500H7'),shade(CL,.8),3],[h('M22 29.500l8 4-2 8.500'),CL,3],[h('M25 18.500 16.500 20l-3.500 6'),shade(PE,.86),2.200],[h('M27 19 21.500 28.500'),CA,4.500],[h('M29 20l5 5 6-2'),PE,2.200],...cab(15.500,4.700)],
+ apito:[[API,PC.or],[APJ,PC.db],[_c(8.700,15,3),PC.db],[_c(9.100,15.500,1.500),PC.ye],['M16.500 10.200h3.300','#ffd9a0',1.100],['M14.700 5.300 14 2.500M18 5l.7-2.700M21 6l1.700-2.200',PC.cr,1.400]]};
+IC40.pi=Object.keys(IC40.P);Object.assign(PI_,IC40.P);for(const k of IC40.pi)delete PNT_.u[k];
+}
+
+
+
+
+
 const MC38={ 
  modo(){const W=innerWidth,H=innerHeight;return H>W?'p':W>=1200&&H>=620&&W/H>=1.5?'g':W>=960&&H>=600?'m':'f'},
 
@@ -12435,6 +12530,107 @@ const olha=()=>{const p=UI.pan&&UI.pan.id==='pan'?UI.pan:null;if(p!==P){if(O)O.d
 
 
 
+
+
+
+const CM40={K:7.3,TETO:95,
+
+ T:{
+
+ fruta:[1.4,.35,1],mejobaga:[1.9,.38,1],amarbaga:[2.6,.27,1],azulbaga:[2.3,.25,1],narcobaga:[1.5,.17,1],estimubaga:[2.3,.14,1],
+
+ legume:[2.7,.52,1],raiz:[3.2,.56,1],capiml:[3.9,.36,1],citronal:[4.1,.31,1],milho:[8,.33,1],
+
+ cogag:[6.1,.31,1],cogaq:[4.8,.25,1],cogas:[5.6,.25,1],cogau:[5.6,.32,1],cogra:[19,.25,1],erva:[3.1,.16,0],florr:[25,.06,0],seiva:[12,.2,1],mel:[20.6,.54,2],
+
+ ovoxp:[16.1,.14,0],ovo:[17.4,.26,0],ovom:[16.8,.47,0],ovog:[19.9,.77,0],ovoxg:[23.3,1.1,0],ovoesp:[42.4,.74,0],
+
+ carne:[9,.45,0],nobre:[42,.3,0],peixe:[7,.45,0],pnobre:[24,.34,0],assada:[20,1.23,0],nobrea:[58,1.2,0],peixea:[15,1.1,0],pnobrea:[35,1.2,0],queimada:[20,.17,0],
+ defumada:[null,.72,0],nobres:[null,.86,0],
+
+ sopa:[null,.75,0],milhoa:[null,.62,0],omelete:[null,.75,0],pao:[null,.6,0],compota:[null,.5,0],picles:[null,.55,0],ensopado:[null,1.2,0],caldeirada:[null,1.08,0],bolo:[null,.95,0],cha:[null,.08,0],pacoca:[36,.32,0],
+
+ tmed:[null,.08,0],tene:[null,.08,0],bebcog:[null,.22,0],bolov:[null,.85,0],pimenta:[null,.6,0],curryf:[null,.8,0],resist:[null,.84,0],lazaro:[null,.62,0],calien:[null,.52,0],caldo:[null,.5,0],tartaro:[null,.62,0],bifes:[null,.68,0],
+
+ rac1:[null,.25,0],rac2:[null,.25,0],rac3:[null,.25,0],rac4:[null,.22,0],rac5:[null,.2,0],rac6:[null,.2,0]},
+
+ M:{agua:.5,fibra:.6,argila:2,madeira:1.6,carvao:4,pote:12,farinha:null}};
+{const T=CM40.T,_e={};
+const esf=CM40.esf=(id,d=0)=>{if(_e[id]!==undefined)return _e[id];const t=T[id];let E=t?t[0]:CM40.M[id];if(E===null||E===undefined){const r=REC[id];if(!r||d>5)E=1.5;else{E=r.tm+2*r.l;for(const q in r.q)E+=esf(q,d+1)*r.q[q];E/=r.n||1}}return _e[id]=E};
+CM40.antes={};
+for(const id in T){const d=IT[id];if(!d||!d.f)continue;CM40.antes[id]=d.f.h||0;d.f.h=Math.max(1,Math.min(CM40.TETO,Math.round(CM40.K*T[id][1]*Math.sqrt(esf(id)))))}
+}
+
+
+CM40.G={f:{lim:8,n:'frutas',u:'fruta',d:'Fruta demais'},v:{lim:10,n:'vegetais crus',u:'vegetal cru',d:'Vegetal cru demais'},n:{lim:6,n:'cogumelos e doces',u:'desses',d:'Cogumelo ou doce demais'}};
+
+CM40.MAL={1:{n:'Dor de barriga',d:100,max:220,vida:0,fo:0,se:.5,en:.5,x:'A sede cai mais rápido e a estamina demora a voltar'},
+ 2:{n:'Enjoo',d:170,max:340,vida:18,fo:.4,se:.6,en:.55,x:'Você perde vida aos poucos, e ela não volta sozinha'},
+ 3:{n:'Intoxicação',d:260,max:420,vida:42,fo:.7,se:.9,en:.7,x:'Você perde muita vida, e ela não volta sozinha'}};
+CM40.PISO=10;CM40.CURA='Descanse ou coma ervas para melhorar antes. Chá de ervas cura na hora.';
+{const {T,G:GR,MAL}=CM40,V={facil:.5,medio:1,dificil:1.35},mmss=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+const grupo=CM40.grupo=id=>{const t=T[id];if(!t||!t[2])return'';const g=IT[id].g;return g==='fruta'?'f':g==='veg'||id==='milho'?'v':g==='nat'?'n':''};
+
+const carga=CM40.carga=g=>{const c=G.p.cx;return c&&c[g]?Math.max(0,c[g]-GR[g].lim/24*Math.max(0,now()-c.h)):0};
+const soma=(g,n)=>{const c={h:+now().toFixed(2)};for(const k in GR){const v=carga(k)+(k===g?n:0);if(v>.01)c[k]=+Math.min(v,GR[k].lim+4).toFixed(2)}G.p.cx=c};
+const passa=CM40.passa=id=>{const g=grupo(id);return!!g&&carga(g)+T[id][2]>GR[g].lim+.001};
+
+CM40.nome=h=>h<6?'engana a fome':h<16?'alimenta pouco':h<36?'alimenta':h<56?'alimenta bem':'enche';
+
+AVI.cm40=['cm40mal','#b4472f',1];const tq=(t,i)=>{if(G.said)delete G.said[sKey(t)];UI.toast(t,i)};
+
+const god=()=>typeof GOD!=='undefined'&&GOD.on;
+const adoece=CM40.adoece=(k,c)=>{if(god())return;const p=G.p,M=MAL[k],a=p.mal;if(!a||k>a.k)p.mal={k,t:Math.max(M.d,a?a.t:0),c};else a.t=Math.min(MAL[a.k].max,a.t+M.d*.6);p.mal.m=p.mal.t;UI.big(MAL[p.mal.k].n,`${MAL[p.mal.k].x}. ${CM40.CURA}`);SFX.play('ofega');UI.dirty=1};
+const melhora=CM40.melhora=(s,rem)=>{const m=G.p.mal;if(!m)return;m.t-=s;if(m.t>0){if(rem)tq(`${MAL[m.k].n}: faltam ${mmss(m.t)}`,'erva');return}delete G.p.mal;tq('Você melhorou','saude');UI.dirty=1};
+const REM={cha:1e4,tmed:1e4,erva:40};
+
+let PE=null;const pede=(id,msg)=>{const t=U.uT.value;if(PE&&PE.id===id&&t-PE.t>.6&&t-PE.t<6){PE=null;return true}if(!PE||PE.id!==id||t-PE.t>=6){PE={id,t};SFX.play('ui');if(G.said)delete G.said.scm40;say(msg,5,'cm40')}return false};
+CM40.pedindo=id=>!!(PE&&PE.id===id&&U.uT.value-PE.t<6);
+const popup=(h,ic_)=>{const g=UI.els.gn;if(!g)return;const e=el(`<div class="gn"><span>${ic(ic_)}</span><span>${h}</span></div>`);g.append(e);while(g.children.length>4)g.firstChild.remove();setTimeout(()=>e.remove(),2400)};
+
+const ruim=CM40.ruim=id=>{if(!cnt(id)||PL.dead||PL.mount)return;if(!swing('comer',.8,()=>{if(!take(id,1))return;const p=G.p,a=p.fo;p.fo=Math.min(100,p.fo+(id==='podre'?4:IT[id].f.h));popup(`+${Math.round(p.fo-a)} de saciedade`,'comida');adoece(id==='podre'?3:2,id==='podre'?'comida estragada':'comida crua')}))return;SFX.play('mastiga')};
+{const o=eat;eat=function(id){if(!cnt(id))return;
+ if(rawF(id)){const s=nearFire(3.4);if(s&&s.fu>0&&asLivre(s))return o(id);if(!pede(id,`${IT[id].n} dá enjoo e tira vida. Asse na fogueira, ou toque de novo para comer assim.`))return;return ruim(id)}
+ const g=grupo(id),mais=passa(id);if(mais&&!pede(id,`${GR[g].d} dá dor de barriga e não enche mais. Coma outra coisa, ou toque de novo para comer assim.`))return;
+ const b=PL.use;o(id);const u=PL.use;if(!u||u===b||u.k!=='comer'||!u.cb)return;const cb=u.cb;u.cb=()=>{const p=G.p,n=cnt(id),a=p.fo;cb();if(cnt(id)>=n)return;
+  if(mais){p.fo=Math.min(p.fo,a);soma(g,T[id][2]);adoece(1,GR[g].d.toLowerCase());return}
+  const q=Math.round(p.fo-a);if(q>0)popup(`+${q} de saciedade`,'comida');
+  if(g){const l=GR[g].lim,c0=carga(g);soma(g,T[id][2]);const c1=carga(g),r=Math.floor(l-c1+.001);if(c0<l-3.001&&c1>=l-3.001)tq(r>0?`Mais ${r} ${r===1?GR[g].u:GR[g].n} e a barriga começa a doer. Varie a comida.`:`Você já comeu ${GR[g].n} demais. Varie a comida.`,id);if(g==='f')once('cm40f','Frutas enchem pouco. Para matar a fome, asse carne ou peixe, ou faça sopa de legumes.','fruta')}
+  if(REM[id]&&p.mal)melhora(REM[id],1)}}}
+
+{const o=step;step=function(dt){if(!G||!RUN)return o(dt);const p=G.p,m=p.mal;if(PL.dead||m&&god()){delete p.mal;delete p.cx;return o(dt)}if(!m)return o(dt);const M=MAL[m.k]||MAL[1],hp=p.hp,fo=p.fo,se=p.se,en=p.en,cu=PL.heal>0||EF('casca')||EF('cura')||PL.rest&&PL.rest.k==='sleep',comeu=PL.use&&PL.use.k==='comer';o(dt);if(PL.dead||p.mal!==m||UI.pan&&UI.pk!=='bau')return;
+ if(!(PL.rest&&PL.rest.k==='sleep')){if(p.fo<fo)p.fo=Math.max(0,p.fo-(fo-p.fo)*M.fo);if(p.se<se)p.se=Math.max(0,p.se-(se-p.se)*M.se);if(p.en>en&&!comeu)p.en-=(p.en-en)*M.en;
+  if(M.vida){if(p.hp>hp&&!cu)p.hp=hp;if(p.hp>CM40.PISO)p.hp=Math.max(CM40.PISO,p.hp-M.vida*V[G.dif]/M.d*dt)}}
+ melhora(dt*(PL.rest&&PL.rest.k==='lie'?2.5:1))}}
+{const o=sleepBy;sleepBy=function(h){const s=h/HPS();o(h);if(G.p.mal)melhora(s*2)}}
+
+{const o=upG;upG=function(g){const r=o(g),p=g.p,m=p&&p.mal,c=p&&p.cx;if(m&&(!MAL[m.k]||!(m.t>0)))delete p.mal;else if(m){m.t=Math.min(m.t,MAL[m.k].max);m.m=clamp(+m.m||m.t,m.t,MAL[m.k].max)}if(c){if(!Number.isFinite(c.h))delete p.cx;else for(const k in c)if(k!=='h'&&(!GR[k]||!(c[k]>0&&c[k]<99)))delete c[k]}return r}}
+{const o=start;start=function(g,f){PE=null;o(g,f)}}
+
+Object.assign(IT.carne,{d:'Crua dá enjoo. Asse na fogueira e tire no ponto. Caçadores aceitam crua.'});IT.peixe.d='Cru dá enjoo. Asse na fogueira. Pteranodonte e crocodilo adoram.';IT.nobre.d='Crua dá enjoo. Asse na fogueira. Os grandes caçadores preferem esta.';IT.pnobre.d='Cru dá enjoo. Asse na fogueira.';IT.podre.d='Faz muito mal a quem come. Vira adubo no canteiro.';IT.erva.d='Alivia enjoo e dor de barriga, cura um pouco e serve para curativo.';IT.cha.d='Cura enjoo e dor de barriga na hora, mata a sede e ajuda a descansar.';IT.assada.d='Carne tirada no ponto.';
+
+const css=document.createElement('style');css.textContent=`
+#pan .cm40a{display:grid;grid-template-columns:auto 1fr auto;gap:.1rem .7rem;align-items:center;margin-top:.7rem;padding:.6rem .8rem;border-radius:.4rem;background:rgba(239,106,82,.13);box-shadow:inset 0 0 0 .1rem rgba(239,106,82,.45);font:max(12px,1.2rem)/1.28 T;color:#f3d9cb}#pan .cm40a.ok{background:rgba(233,219,180,.06);box-shadow:inset 0 0 0 .1rem var(--li);color:#dcd8c2}#pan .cm40a .i{font-size:2rem;width:2rem;height:2rem;color:#ff9a7a}#pan .cm40a.ok .i{color:#e9dbb4}#pan .cm40a b{color:#ffb79e}#pan .cm40a.ok b{color:#f4ead0}
+#pan .cm40s dd small{font:inherit;opacity:.62;font-size:.86em}#pan .cm40a .cm40b{clip-path:none;border-radius:.6rem;height:auto;min-height:max(38px,3.8rem);padding:0 1.2rem;width:auto}#pan .cm40a .cm40p{background:#8f2f25;color:#fff}
+#efs .cm40m span:before{background:#3a1d18}#efs .cm40m .i{color:#ffb08a}`;document.head.append(css);
+I.cm40mal='<circle cx="12" cy="12" r="9.200" fill="none" stroke="currentColor" stroke-width="1.900"/><path d="M7.200 8.300l2.800 1.500-2.800 1.500M16.800 8.300 14 9.800l2.800 1.500M7.400 16.600c1.100-1.700 2.200-1.700 3.100 0s2 1.700 3 0 2-1.700 3.100 0" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>';
+const cor=h=>h<16?'#d98f4a':h<36?'#f0c868':'#86c46a';let certo='';
+{const o=invDetail;invDetail=function(D,h){o(D,h);const s=G.inv[UI.sel];if(!s||fgOf(s.id)===''&&s.id!=='podre')return;const id=s.id,f=IT[id].f,sat=id==='podre'?4:f.h||0,i2=$('.it2',D),dl=i2&&$('dl',i2),sc=$('.sc',D);if(!dl||!sc)return;
+ const r=el(`<div class="cm40s"><dt>Saciedade</dt><dd>${sat}<small> / 100</small></dd><s><i style="width:${Math.max(2,sat)}%;background:${cor(sat)}"></i></s></div>`);r.prepend(el(`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I.comida||I.x}</svg>`));dl.prepend(r);const pd=$('.mc38e>p',i2);if(pd)i2.after(pd);
+ const av=(t,ok)=>{const e=el(`<div class="cm40a ${ok?'ok':''}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I.cm40mal}</svg><span>${t}</span></div>`);i2.after(e);if(ok||!f&&id!=='podre'||f&&!rawF(id))return; const q=certo===id,b=kb(q?'Comer mesmo':id==='podre'?'Comer':'Comer crua',q?'cm40p':'',()=>{if(certo!==id){certo=id;return drawPan()}certo='';closePan();ruim(id)});b.classList.add('cm40b');e.append(b)};
+ const g=grupo(id);if(id==='podre')av('<b>Dá intoxicação.</b> Tira muita vida.');else if(rawF(id))av('<b>Crua dá enjoo.</b> Tira vida aos poucos.');else if(g){const c=Math.min(GR[g].lim,Math.round(carga(g))),n=GR[g].n;av(passa(id)?`<b>Chega de ${n} por agora:</b> mais uma dá dor de barriga e não enche.`:c?`Você já comeu ${c} de ${GR[g].lim} ${n}. Passando disso, dá dor de barriga.`:`Até ${GR[g].lim} ${n} por dia. Passando disso, dá dor de barriga.`,!passa(id))}
+}}
+{const o=drawPan;drawPan=function(top){const s=UI.pk==='bolsa'&&G&&G.inv[UI.sel];if(certo&&(!s||s.id!==certo))certo='';return o(top)}}
+{const o=closePan;closePan=function(q){certo='';return o(q)}}
+
+let hT=0;function hud(){const E=UI.els,w=E&&E.efs,m=G.p.mal;let e=E&&E.cm40;if(!m||!w){if(e)e.remove();if(E)E.cm40=null;return}if(!e){e=E.cm40=el(`<button class="efi cm40m"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I.cm40mal}</svg></span><b></b></button>`);e.addEventListener('click',v=>{v.stopPropagation();const m=G.p.mal;if(m)UI.big(MAL[m.k].n,`${MAL[m.k].x}. ${CM40.CURA}`)})}
+ const nu=E.nue&&E.nue.parentNode===w?E.nue:null;if(e.parentNode!==w||e.nextSibling!==nu)w.insertBefore(e,nu);const t=mmss(m.t);if(e.lastChild.textContent!==t){e.lastChild.textContent=t;e.setAttribute('aria-label',`${MAL[m.k].n}, ${t}`);e.firstChild.style.background=`conic-gradient(#ef6a52 ${m.t/m.m*360}deg,#0009 0)`}}
+{const o=stepUI;stepUI=function(dt){o(dt);if(!G)return;const q=G.p.equip,b=UI.els.mb&&UI.els.mb.children[1];if(PE&&b&&q===PE.id&&CM40.pedindo(q)&&/^(Comer|Assar)$/.test(b.textContent))b.textContent=rawF(q)?'Comer crua':'Comer assim';hT-=dt;if(hT>0)return;hT=.1;hud()}}}
+
+
+
+
+
 const HZ39={on:0,e:null,fone:(()=>{try{return matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600}catch(e){return false}})(),
 
  pe(){const w=innerWidth,h=innerHeight;if(h>w)return 1;if(w>h*1.35)return 0;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))return HZ39.on;const t=screen.orientation&&screen.orientation.type;return t?+t.startsWith('portrait'):0},
@@ -12456,6 +12652,69 @@ if(HZ39.fone){const o=frame; frame=function(t){if(HZ39.on){last=0;requestAnimati
  rotHint=()=>{};const v=()=>HZ39.ve();addEventListener('resize',v);addEventListener('orientationchange',()=>{v();setTimeout(v,250)});if(self.visualViewport)visualViewport.addEventListener('resize',v);if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',()=>{v();setTimeout(v,250)});setInterval(v,700);
   addEventListener('pointerup',()=>{try{if(matchMedia('(display-mode:standalone)').matches)screen.orientation.lock('landscape').catch(()=>{})}catch(e){}},{once:true});
  setTimeout(v,0)}}
+
+
+
+
+
+
+const DM40={at:1,
+
+ KO:{dodo:18,hipsi:19,comp:16,micro:14,repe:24,ranfo:16,proto:34,para:52,gali:45,citi:40,ptera:40,tupa:36,ictio:36,paqui:80,tri:130,estego:150,brachio:240,maxa:240,deino:210,arque:80,elasmo:140,squa:75,xifa:85,leed:240},
+
+ H:{dodo:1,para:3.4,tri:2.6,brachio:12.5,raptor:2.1,croc:1,snake:.8,rex:4,ptera:1.2},
+ alt:sp=>SP[sp].h||DM40.H[sp]||9,
+
+ cai:sp=>{const d=SP[sp];return!!d&&!!d.fav&&d.mv!=='s'&&d.lv<=2&&d.hp<=100&&d.R<=.6&&DM40.alt(sp)<=1.2},
+
+ P:{soco:10,tocha:12,cajado:16},
+ forca:g=>(DM40.P[g]||0)*(1+.05*skl('cuidado')+.04*(G.p.at.forca||0)),
+
+ golpes:(ko,g='soco',ja=0)=>Math.max(1,Math.ceil((ko-ja-.9)/(DM40.forca(g)-.9))),
+
+ mao(){const q=G.p.equip&&cnt(G.p.equip)?G.p.equip:null;return!q?'soco':DM40.P[q]?q:''},
+
+ lista:c=>FOODS.includes(c.d.fav)?FOODS:[c.d.fav,...FOODS],
+ TONTO:1.1, EMBALO:1.2, 
+
+ bt:c=>c.ko&&!c.tame&&!c.dead&&DM40.cai(c.sp)?`Vida ${Math.max(1,Math.ceil(c.hp/c.mhp*100))}%`:'',
+
+ bate(c){if(!c||c.dead||PL.dead)return;PL.face=Math.atan2(c.x-PL.x,c.z-PL.z);const e=G.p.equip,q=e&&cnt(e)?e:null;if(!q||DM40.P[q]||/^(machado|picareta|lanca|foice)/.test(q))return mainAct();G.p.equip=null;try{mainAct()}finally{G.p.equip=e}}};
+{const T_=()=>U.uT.value;
+for(const k in SP){const d=SP[k];if(d.fav&&!d.ko)d.ko=DM40.KO[k]||Math.round(Math.max(14,Math.min(300,d.tr*.6))) }
+
+{const o=hurt;hurt=function(c,dm,by,q){const eu=by&&by.isP||q&&q.eu;if(c.dead||c.tame||!eu)return o(c,dm,by,q);const g=q&&q.golpe,r=c.res||1;
+ if(g&&DM40.P[g]&&DM40.cai(c.sp)){if((c.alt||0)>2.2)return; 
+  if(c.ko){ const w=(WP[g==='soco'?null:g]||WP.null)[1],a=BU.ataca(w+.8,1.15);if(a&&a!==c)return hurt(a,dm,by,q);
+   if(T_()-(c.dmK??-9)<DM40.EMBALO){c.hit=.12;return}once('dm40_mata',`${c.d.n} está dormindo. Se continuar batendo, ele morre.`,'alerta');UI.dirty=1;return o(c,dm,by,q)}
+  c.dmT=T_()+DM40.TONTO;c.hitAt=0;c.atkT=0;const f=Math.max(0,Math.min(dm,c.mhp*.05*r,(c.hp-c.mhp*.4)*r));o(c,f,by,{...q,tor:DM40.forca(g)});if(c.ko){c.dmK=T_();c.dmT=0;once('dm40_mata',`${c.d.n} dormiu. Se continuar batendo, ele morre.`,'alerta')}else if(!c.dead)SFX.at('tonto',c.x,c.z);return}
+
+ if(q&&q.tor&&c.d.ko)dm=Math.max(0,Math.min(dm,(c.hp-c.mhp*.15)*r));
+ else if(g&&!c.ko&&DM40.P[g]&&c.d.fav)once('dm40_forte',`${c.d.n} não cai na pancada. Use dardo ou flecha calmante para ele dormir.`,'calma');
+ return o(c,dm,by,q)}}
+
+{const o=stepCreature;stepCreature=function(c,dt){if(c.tame||c.ko||c.dead||!c.d.ko||!(c.dmT>T_()||c.tor>1&&c.sn))return o(c,dt);const d=c.d,r=d.r,w=d.w;
+ if(c.dmT>T_()){c.cd=Math.max(c.cd||0,.35);d.r=r*.05;d.w=w*.05;c.spd=Math.min(c.spd,.35);if(c.fl){c.gnd=1;c.gt=Math.max(c.gt||0,2);if(c.st==='flee')c.st='graze'}try{o(c,dt)}finally{d.r=r;d.w=w}if(c.fl){c.gnd=1;c.alt=Math.max(0,(c.alt||0)-4*dt)}if(!c.aq&&!c.ko)c.yaw+=Math.sin(c.clock*9)*.9*dt;return}
+ if(d.brave||d.d==='c'&&d.lv>2)return o(c,dt);d.r=r*(1-.6*clamp(c.tor/d.ko));try{o(c,dt)}finally{d.r=r}}}
+
+{const o=offer;offer=function(c,id){if(!c.tame&&!c.ko&&!(typeof GOD!=='undefined'&&GOD.on)){if(!c.dead)UI.toast(`${c.d.n} está acordado e não aceita comida. Faça ele dormir primeiro.`,'sono');return}return o(c,id)}}
+
+{const o=BU.baixo;BU.baixo=function(src,e){const c=UI.ctx&&UI.ctx.tame;if(c&&!c.tame&&c.ko&&T_()-(c.dmK??-9)<DM40.EMBALO&&!BU.p)return;DM40.src=src;return o.call(this,src,e)}}
+
+{let rp=null,tecla=0;addEventListener('keydown',()=>tecla=1);addEventListener('keyup',()=>tecla=0);
+ const o=BU.passo;BU.passo=function(dt){const p=BU.p,c=p&&p.t+dt>=BU.SEG&&!p.mira&&UI.ctx&&UI.ctx.tame;o.call(this,dt);if(c&&!BU.p&&!c.tame&&c.ko&&DM40.cai(c.sp))rp=c;if(!rp)return;
+  if(rp.dead||!rp.ko||rp.tame||UI.pan||PL.dead||!(DM40.src==='k'?tecla:UI.mbh)||!UI.ctx||UI.ctx.tame!==rp){rp=null;return}if(!PL.use&&G.p.en>=3)DM40.bate(rp)}}
+
+{const s=document.createElement('style');s.textContent='#alm button.dm40_{background:#a8402c}';document.head.append(s);
+ const o=buildHud;buildHud=function(){o();UI.els.hud.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#alm [data-dm40]');if(!b)return;e.preventDefault();e.stopPropagation();SFX.init();const c=UI.ctx&&UI.ctx.tame;if(c&&c.ko&&!PL.use)DM40.bate(c)},true)}}
+
+IT.calma.d='Faz dormir em vez de matar. Serve para domar qualquer animal, de longe.';IT.zarab.d='Sopra dardos calmantes sem barulho. Dormindo, o animal aceita comida. Alcança 17 metros.';
+IT.narcobaga.d='Dá sono. Mantém dormindo o animal que já caiu.';
+for(const r of Object.values(REC)){if(r.id==='zarab')r.t='Leve e silenciosa. Para fazer dormir e domar.';if(r.id==='calma'&&/caçadores/.test(r.t||''))r.t='Para fazer dormir e domar de longe.'}
+{const h=HN_.find(h=>h[0]==='domar');if(h){h[1]=()=>!PL.mount&&!PL.sw&&CR.some(c=>!c.dead&&!c.tame&&!c.ko&&c.pd<14&&(c.alt||0)<1&&(c.sp==='dodo'||c.sp==='hipsi'));h[2]='Para domar um dodô: chegue andando e dê socos até ele dormir. Depois ofereça frutas.'}
+ const n=HN_.find(h=>h[0]==='narco');if(n)n[2]='Com narcobaga dá para fazer dardos, que põem qualquer animal para dormir. Veja em Fabricar.';
+ HN_.push(['dm40_dorme',()=>CR.some(c=>c.ko&&!c.tame&&!c.dead&&c.pd<12),'Ele dormiu. Chegue perto e toque em Oferecer até a confiança encher, antes que acorde.',()=>!!(G.goals||{}).doma])}
+}
 
 
 
