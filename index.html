@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Dino World</title>
-<meta name="dw-versao" content="40">
+<meta name="dw-versao" content="41">
 <script>/* fora do Claude: se versao.json, pedido sem cache, já diz uma versão maior que a desta página guardada, troca pela nova antes de abrir o jogo. A partida fica no navegador, não na página */
 if(!self.claude&&/^https?:/.test(location.href))fetch('versao.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():0}).then(function(d){var m=+document.querySelector('meta[name=dw-versao]').content,j=+(location.search.match(/[?&]v=(\d+)/)||[])[1]||0;if(d&&d.v>m&&j!==d.v)location.replace(location.pathname+'?v='+d.v)}).catch(function(){})</script>
 <link rel="icon" type="image/png" sizes="48x48" href="./icones/aba-48.png"><link rel="icon" type="image/png" sizes="192x192" href="./icones/icone-192.png"><link rel="apple-touch-icon" sizes="180x180" href="./icones/icone-180.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Dino World">
@@ -350,7 +350,7 @@ Object.assign(I,{
 let ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24">${I[n]||I.x}</svg>`,LVC=['#777','#5e9f4e','#a3a63a','#e0a02c','#dd6b2a','#c5322b'],LVN=['','Manso','Cauteloso','Perigoso','Muito perigoso','Perigo extremo'],lvb=n=>`<b class="lv" style="background:${LVC[n]}">${n}</b>`;
 
 
-const VER='Versão 40, de 28 de dezembro';
+const VER='Versão 41, de 28 de dezembro';
 
 const IT={ 
  madeira:{n:'Madeira',i:'madeira',w:.5,c:'#b98a58'},pedra:{n:'Pedra',i:'pedra',w:.7,c:'#a9a6b0'},silex:{n:'Sílex',i:'silex',w:.2,c:'#8fa0b8'},fibra:{n:'Fibra',i:'fibra',w:.05,c:'#a5b85a'},couro:{n:'Couro',i:'couro',w:.3,c:'#b0703c'},osso:{n:'Osso',i:'osso',w:.3,c:'#efe2c2'},semente:{n:'Sementes',i:'semente',w:.02,c:'#d9a94a',d:'Plante em um canteiro.'},esterco:{n:'Esterco',i:'esterco',w:.4,c:'#7d5a3c',d:'Aduba o canteiro: a colheita vem mais rápida.'},
@@ -394,7 +394,7 @@ const NOTES=[['Placa da entrada','“Vila Boa Maré. 412 moradores.” Alguém r
 const FALA={raptor:['Utahraptores caçam por aqui. Acenda uma tocha ou uma fogueira para afastá-los.'],rex:['Há um tiranossauro por perto. Afaste-se agachado e esconda-se no mato alto.'],snake:['Há uma cobra gigante por perto. Recue e mantenha distância.'],croc:['Há um crocodilo gigante por perto. Afaste-se da margem.'],tri:['Há um triceratops por perto. Ele investe se for cercado: dê espaço.']};
 
 
-const NOV=['Selvagem só come dormindo. O dodô e outros pequenos caem no soco, mas insistir mata. Os maiores dormem com dardo ou flecha calmante.','Cada comida enche conforme o que é: fruta sustenta pouco, carne assada sustenta bem. A saciedade aparece na mochila.','Fruta demais dá dor de barriga. Carne crua e comida estragada adoecem. Descanso e ervas ajudam, e chá de ervas cura.','Ícones redesenhados: agachar, deitar, sentar, apito, carnes, peixes, frutas e legumes.'];
+const NOV=['Começo mais calmo: nos dois primeiros dias, os predadores ficam mais longe da praia de chegada e atacam menos.','Do terceiro dia em diante, o perigo volta ao normal. Um aviso aparece na tela quando isso acontece.','Quem bate num animal continua levando o troco, em qualquer dia.'];
 
 
 
@@ -12715,6 +12715,57 @@ for(const r of Object.values(REC)){if(r.id==='zarab')r.t='Leve e silenciosa. Par
  const n=HN_.find(h=>h[0]==='narco');if(n)n[2]='Com narcobaga dá para fazer dardos, que põem qualquer animal para dormir. Veja em Fabricar.';
  HN_.push(['dm40_dorme',()=>CR.some(c=>c.ko&&!c.tame&&!c.dead&&c.pd<12),'Ele dormiu. Chegue perto e toque em Oferecer até a confiança encher, antes que acorde.',()=>!!(G.goals||{}).doma])}
 }
+
+
+
+
+
+const COM41={CHEIO:44,FIM:54,TETO:72, 
+
+ K:{facil:{ve:.45,longe:185,corre:6,bando:1,solta:.55,teto:.30,folga:5,aviso:5},medio:{ve:.55,longe:165,corre:8,bando:2,solta:.42,teto:.40,folga:3.5,aviso:4},dificil:{ve:.70,longe:135,corre:12,bando:3,solta:.28,teto:.55,folga:2,aviso:2.5}},
+ h:()=>(G.day-1)*24+G.h,m(){if(!G)return 0;const h=this.h();return h<=this.CHEIO?1:h>=this.FIM?0:(this.FIM-h)/(this.FIM-this.CHEIO)},
+
+ caca:sp=>!!(SP[sp].prey&&SP[sp].prey.includes('player')),
+
+ bravo:c=>c.pv41!==undefined&&now()-c.pv41<6,
+
+ de(c){return COM41.bravo(c)?0:c.s41?1:COM41.m()},
+ pz:0,t:0,ant:-1,cheio:null};
+{const C=COM41,k=()=>C.K[G.dif]||C.K.medio,noJog=c=>(c.st==='hunt'||c.st==='fight')&&!!c.tgt&&!!c.tgt.isP,solto=c=>!c.dead&&!c.tame&&!c.ko;
+{const o=noticeR;C.cheio=o;noticeR=function(c){const r=o(c);if(!r||c.tame||!C.caca(c.sp))return r;const s=C.de(c);return s?r*(1-(1-k().ve)*s):r}}
+
+const larga=C.larga=(c,h)=>{c.st='graze';c.tgt=null;c.mad=0;c.warn=0;c.eye=0;c.rest=14;c.f41=now()+h;c.i41=0;c.b41=0;const a=Math.atan2(c.x-PL.x,c.z-PL.z);for(const e of [0,.5,-.5,1,-1,1.6,-1.6]){const x=c.x+Math.sin(a+e)*26,z=c.z+Math.cos(a+e)*26;if(walkable(c,x,z)){c.wx=x;c.wz=z;c.wa=1;c.wt=14;break}}};
+{const o=think;think=function(c){if(!solto(c)||c.d.lv<2)return o(c);const s=C.de(c);if(!s)return o(c);const K=k(),n=now(),cc=C.caca(c.sp);
+ if(noJog(c)){const T=U.uT.value;if(!c.i41)c.i41=T;
+
+  if(G.p.hp<maxHp()*K.solta*s){if(c.b41)C.pz=Math.max(C.pz,n+K.folga*s);larga(c,K.folga);return}
+  if(cc&&T-c.i41>K.aviso+K.corre/s){larga(c,1.2);return}
+  if(!cc&&c.pd>11+c.d.R*2){larga(c,.6);return}
+  if(cc&&CR.filter(q=>q!==c&&solto(q)&&noJog(q)&&!C.bravo(q)&&(q.i41||1e9)<=c.i41&&(q.i41<c.i41||q.id<c.id)).length>=Math.round(lerp(6,K.bando,s))){larga(c,1.2);return}
+ }else c.i41=0;
+ const paz=cc&&(C.pz>n||(c.f41||0)>n);if(paz&&c.pd<C.cheio(c)*1.4)c.rest=Math.max(c.rest||0,2);
+ const w0=c.warn||0,ja=noJog(c);o(c);
+
+ if(!cc&&(c.warn||0)>w0)c.warn=w0+(c.warn-w0)*(1-.5*s);
+ if(!ja&&noJog(c)&&!C.bravo(c)){if(paz){larga(c,.3);return}c.i41=U.uT.value;if(cc)c.stalk=Math.max(c.stalk||0,K.aviso*s)}}}
+
+{const o=think;think=function(c){const v=c.l41&&!noJog(c);o(c);if(v&&noJog(c)){c.l41=0;if(!C.bravo(c)&&c.st==='hunt')c.stalk=Math.max(c.stalk||0,8)}}}
+
+{const o=hurtPlayer;hurtPlayer=function(dm,by){if(by&&by.d&&by.sp&&!by.tame&&!PL.mount){const s=C.de(by);if(s){dm=Math.min(dm,maxHp()*lerp(1.2,k().teto,s));by.b41=1}}return o(dm,by)}}
+
+{const o=hurt;hurt=function(c,dm,by,q){if(c&&!c.tame&&!c.dead&&(by&&(by.isP||by.tame)||q&&q.eu)&&C.h()<C.TETO+24){const n=now();c.pv41=n;if(c.herd)for(const e of CR)if(e!==c&&e.herd===c.herd&&e.sp===c.sp&&!e.dead&&cdist(e,c)<30)e.pv41=n}return o(c,dm,by,q)}}
+
+{const o=zoneOK,n_=o.n;zoneOK=function(sp,x,z){if(G&&C.caca(sp)&&C.m()>0&&d2(x,z,LAND.praia[0],LAND.praia[1])<k().longe)return 0;return o(sp,x,z)};zoneOK.n=n_}
+
+const casas=()=>{const [px,pz]=LAND.praia,R=k().longe;if(!ECO.H)return;for(const [,g] of ECO.H){if(!C.caca(g.sp)||!g.home||d2(g.home.x,g.home.z,px,pz)>=R-8)continue;const a=Math.atan2(g.home.x-px,g.home.z-pz);let b=null;for(let r=R+6;r<R+190&&!b;r+=18)for(let i=0;i<13&&!b;i++){const t=a+(i%2?1:-1)*Math.ceil(i/2)*.26,x=px+Math.sin(t)*r,z=pz+Math.cos(t)*r;if(zoneOK(g.sp,x,z))b=[x,z]}if(!b)continue;g.pts=null;g.volta=null;g.bebe=0;g.home.x=b[0];g.home.z=b[1];for(const c of g.L||[]){c.mg=0;if(solto(c)&&c.pd>120&&!c.vis&&!noJog(c)&&!c.fl){const x=b[0]+rand(-5,5),z=b[1]+rand(-5,5);if(walkable(c,x,z)){c.x=x;c.z=z;c.y=c.aq?c.y:hAt(x,z)}}}}};
+
+const perto=()=>{for(const c of CR)if(solto(c)&&c.d.lv>=2&&!C.bravo(c)&&c.pd<C.cheio(c)*1.5+6)c.s41=1};
+const passo=()=>{const m=C.m(),h=C.h(),a=C.ant;C.ant=m;if(a===1&&m<1||a>0&&m===0)perto();
+ if(a>0&&m===0&&h<C.TETO&&!PL.dead)once('com41','Os dois primeiros dias passaram. Daqui em diante, os predadores atacam mais.','alerta');
+ if(m>0)casas();
+ if(m<1&&h<C.TETO+12)for(const c of CR)if(c.s41&&(h>=C.TETO||c.pd>C.cheio(c)*1.5+14)){if(h>=C.TETO)c.l41=1;c.s41=0}};
+{const o=step;step=function(dt){o(dt);if(!G||!RUN)return;if((C.t-=dt)<0){C.t=1.5;passo()}}}
+{const o=start;start=function(g,f){C.pz=0;C.ant=-1;C.t=0;const r=o(g,f);for(const c of CR)c.pd=cdist(c,PL);const h=C.h();if(h>C.CHEIO&&h<C.FIM+6)perto();return r}}}
 
 
 

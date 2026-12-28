@@ -1,9 +1,8 @@
 {
- "v": 40,
+ "v": 41,
  "n": [
-  "Selvagem só come dormindo. O dodô e outros pequenos caem no soco, mas insistir mata. Os maiores dormem com dardo ou flecha calmante.",
-  "Cada comida enche conforme o que é: fruta sustenta pouco, carne assada sustenta bem. A saciedade aparece na mochila.",
-  "Fruta demais dá dor de barriga. Carne crua e comida estragada adoecem. Descanso e ervas ajudam, e chá de ervas cura.",
-  "Ícones redesenhados: agachar, deitar, sentar, apito, carnes, peixes, frutas e legumes."
+  "Começo mais calmo: nos dois primeiros dias, os predadores ficam mais longe da praia de chegada e atacam menos.",
+  "Do terceiro dia em diante, o perigo volta ao normal. Um aviso aparece na tela quando isso acontece.",
+  "Quem bate num animal continua levando o troco, em qualquer dia."
  ]
 }
