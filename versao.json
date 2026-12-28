@@ -1,8 +1,9 @@
 {
- "v": 37,
+ "v": 38,
  "n": [
-  "A mochila tem busca: escreva parte do nome e o item aparece.",
-  "Na mochila, dois toques rápidos em um item o põem na barra de seis.",
-  "Dois toques em um item da barra o tiram de lá. Ele continua na mochila e não volta sozinho para a barra."
+  "Mochila nova: seis categorias, você no centro e a ficha de cada item. No topo, abas para Dinossauros e Mapa.",
+  "Tela de jogo nova: vida, fome e sede em círculos, missão à direita e as ações em volta do seu animal.",
+  "Dinopédia nova: seus animais, as espécies e a ficha de cada uma, com cenário.",
+  "Montado, use a tocha e o arco. Segure o botão para mirar; um toque rápido faz o animal atacar."
  ]
 }
