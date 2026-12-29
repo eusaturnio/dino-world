@@ -394,7 +394,7 @@ const NOTES=[['Placa da entrada','“Vila Boa Maré. 412 moradores.” Alguém r
 const FALA={raptor:['Utahraptores caçam por aqui. Acenda uma tocha ou uma fogueira para afastá-los.'],rex:['Há um tiranossauro por perto. Afaste-se agachado e esconda-se no mato alto.'],snake:['Há uma cobra gigante por perto. Recue e mantenha distância.'],croc:['Há um crocodilo gigante por perto. Afaste-se da margem.'],tri:['Há um triceratops por perto. Ele investe se for cercado: dê espaço.']};
 
 
-const NOV=['Começo mais calmo: nos dois primeiros dias, os predadores ficam mais longe da praia de chegada e atacam menos.','Do terceiro dia em diante, o perigo volta ao normal. Um aviso aparece na tela quando isso acontece.','Quem bate num animal continua levando o troco, em qualquer dia.'];
+const NOV=['Começo mais calmo: nos dois primeiros dias, os predadores ficam mais longe da praia de chegada e atacam menos.','Do terceiro dia em diante, o perigo volta ao normal. Um aviso aparece na tela quando isso acontece.','Quem bate num animal continua levando o troco, em qualquer dia.','No computador, clique na cena e a câmera segue o mouse, se o navegador deixar. Esc solta.'];
 
 
 
@@ -12766,6 +12766,95 @@ const passo=()=>{const m=C.m(),h=C.h(),a=C.ant;C.ant=m;if(a===1&&m<1||a>0&&m===0
  if(m<1&&h<C.TETO+12)for(const c of CR)if(c.s41&&(h>=C.TETO||c.pd>C.cheio(c)*1.5+14)){if(h>=C.TETO)c.l41=1;c.s41=0}};
 {const o=step;step=function(dt){o(dt);if(!G||!RUN)return;if((C.t-=dt)<0){C.t=1.5;passo()}}}
 {const o=start;start=function(g,f){C.pz=0;C.ant=-1;C.t=0;const r=o(g,f);for(const c of CR)c.pd=cdist(c,PL);const h=C.h();if(h>C.CHEIO&&h<C.FIM+6)perto();return r}}}
+
+
+
+
+
+
+
+
+const ML={at:1,on:0,quer:0,nosso:0,okd:0,neg:0,nao:0,x:0,y:0,md:0,mt:0,e:0,d:0,tiro:0,escT:-1e9,re:0,av:0,aT:0,rl:0,rt:0,_b:0,
+ pc:(()=>{try{return matchMedia('(pointer:fine)').matches&&!!document.createElement('canvas').requestPointerLock}catch(e){return false}})(),
+ liga:()=>ML.pc&&CFG.ml!==0,
+
+ tela:c=>!RUN||!!UI.pan||!!PL.dead||!!PL.slp||!!(PL.rest&&PL.rest.k!=='up')||!!DN.e||HZ39.on||document.hidden||(c&&performance.now()-ML.jT<90?ML.jV:(ML.jT=performance.now(),ML.jV=!!document.querySelector('.dlg,.pk,.pk2,.ttl,#fsh,#dead'))),jT:0,jV:false,
+ prende(){if(ML.on||ML.esp||!ML.liga()||ML.nao||ML.tela())return;const c=$('#c');ML.esp=1;const nao=()=>{if(!ML.esp)return;ML.esp=0;ML.quer=0;if(!ML.okd&&++ML.neg>=2)ML.nao=1; if(ML.okd&&performance.now()-ML.escT<1500)ML.re=ML.escT+1600;else if(ML.okd)ML.av=4};ML.falha=nao;
+  try{const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur();const r=c.requestPointerLock();if(r&&r.catch)r.catch(nao)}catch(e){nao()}setTimeout(()=>{if(ML.esp&&!ML.on)nao()},1500)},
+ solta(q){ML.quer=q;ML.re=0;if(document.pointerLockElement){ML.nosso=1;try{document.exitPointerLock()}catch(e){}}},
+ larga(){ML.x=ML.y=ML.md=0;ML.tiro=0;if(ML.e||ML.d){ML.e=ML.d=0;if(MIRA.on&&(MIRA.src==='m'||MIRA.src==='r'))MIRA.desfaz();if(BU.p&&BU.p.src==='m')BU.larga()}UI.mbh=0;const b=UI.els.mb;if(b)b.classList.remove('dn')},
+ mudou(){const on=document.pointerLockElement===$('#c')?1:0;if(on===ML.on)return;ML.on=on;ML.esp=0;document.documentElement.classList.toggle('ml41',!!on);
+  if(on){ML.okd=1;ML.neg=0;ML.quer=1;ML.nosso=0;ML.re=0;ML.av=0;ML.x=ML.y=0;ML.pula=1;ML.mt=ML.lt=performance.now();UI.hid=null; if(ML.pid!==undefined)$('#c').dispatchEvent(new PointerEvent('pointerup',{pointerId:ML.pid,pointerType:'mouse',bubbles:true}));
+   if(!CFG.mlv){CFG.mlv=1;saveCfg();ML.ajuda=11}if(ML.tela())ML.solta(1)}
+  else{ML.larga();IN.look=0;ML.ajuda=0;if(!ML.nosso){ML.quer=0;ML.escT=performance.now();if(RUN&&!ML.tela())ML.av=5}ML.nosso=0}},
+
+ aplica(){if(!ML.on)return;IN.look=1;if(!ML.x&&!ML.y)return;const s=CFG.mls||1,m=MIRA.on?.7:1,a=ML.x*.0024*s*m,b=ML.y*.0021*s*m;ML.x=ML.y=0;CAM.yaw-=a;if(MIRA.on)MIRA.pit=clamp(MIRA.pit+b,-1.15,1.05);else CAM.pit=clamp(CAM.pit+b,NV.on?-1:-.5,NV.on?1.3:1.15);if(b>0)ML.md=.25},
+
+ baixo(b){SFX.init();if(b===0){ML.e=1;if(MIRA.on){if(MIRA.src==='r')ML.tiro=1;return}UI.mbh=1;UI.els.mb.classList.add('dn');ML.vira();BU.baixo('m');return}
+  if(b===2){ML.d=1;if(GH.id)return bldKey('girar');if(GH.ed)return editKey('girar');if(!MIRA.on)MIRA.abre('r')}},
+ cima(b){if(b===0&&ML.e){ML.e=0;UI.mbh=0;UI.els.mb.classList.remove('dn');if(MIRA.on){if(MIRA.src==='m')MIRA.cima()}else if(BU.p&&BU.p.src==='m')BU.cima()}
+  if(b===2&&ML.d){ML.d=0;ML.tiro=0;if(MIRA.on&&MIRA.src==='r')MIRA.desfaz()}},
+
+ vira(){if(!BU.now||BU.now.k!=='item'||PL.use||PL.mount||PL.sw||PL.fish||PL.sit||GH.id||GH.ed||IN.mx||IN.mz||MIRA.pode())return;const q=BU.q();if(q&&!WP[q]&&!WP[tcl(q)])return;const w=(WP[q]||WP[tcl(q)]||WP.null)[1];
+  if(frontCreature(w+.8,1,c=>!c.dead&&!c.tame)||CR.some(c=>c.tame&&!c.dead&&cdist(c,PL)<w+c.d.R+1&&Math.abs(angd(CAM.yaw,Math.atan2(c.x-PL.x,c.z-PL.z)))<.9))return;PL.face=CAM.yaw},
+
+ toca(q){const b=typeof q==='string'?document.querySelector(q):q;if(!b||b.disabled||!b.getClientRects().length||getComputedStyle(b).visibility==='hidden')return 0;const o={bubbles:true,cancelable:true,pointerId:77,pointerType:'mouse',button:0};b.dispatchEvent(new PointerEvent('pointerdown',{...o,buttons:1}));b.dispatchEvent(new PointerEvent('pointerup',o));b.click();return 1},
+
+ roda(s){const L=[null,...G.bar.filter((id,i)=>id&&cnt(id)&&G.bar.indexOf(id)===i)];if(L.length<2)return;let i=L.indexOf(BU.q());if(i<0)i=0;G.p.equip=L[(i+s+L.length)%L.length];SFX.play('ui');UI.dirty=1},
+
+ K:{KeyM:'#mm',KeyP:'#dxb',KeyQ:'#ca',KeyZ:'#lz',KeyG:'.hr_[data-k=carinho]',KeyT:'.hr_[data-k=alim]',KeyH:'.hr_[data-k=apito]',KeyV:'.hr_[data-k=ver]',KeyB:'#alm [data-dm40]',KeyR:'#mun'},
+ O:{KeyR:'girar',KeyX:'sair',KeyB:'mais',KeyG:'ima',KeyV:'fixar'},Oe:{KeyR:'girar',KeyX:'sair',KeyB:'cons',KeyV:'desm'},
+ tecla(c){if(GH.id||GH.ed){const k=(GH.ed?ML.Oe:ML.O)[c];if(k){GH.ed?editKey(k):bldKey(k);return 1}return ML.K[c]&&c!=='KeyM'&&c!=='KeyP'?1:0}
+  if(c==='KeyR'&&tcl(BU.q()||'x')==='arco'){const i=G.bar.indexOf(BU.q()),b=i>=0&&UI.els.hb.querySelector(`[data-k="${i}"]`);if(['flecha','flechaf','calma'].filter(cnt).length>1&&b)b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}));return 1}
+  const q=ML.K[c];if(!q)return 0;if(q[0]==='.'&&!AN38.on)return 1;ML.toca(q);return 1},
+ LT:[['Mover o mouse','olhar em volta'],['Botão esquerdo','usar, colher, bater. Com arco, segure e solte'],['Botão direito','segurar mira, e o esquerdo atira. Construindo, gira a peça'],['Roda','trocar o item da mão. Construindo, sobe e desce a peça'],['Esc','soltar o ponteiro. Um clique na cena prende de novo'],['W A S D','andar. Shift corre, Espaço pula, C agacha'],['E','usar o que está na frente e montar'],['1 a 6','itens da barra'],['I, M, P','mochila, mapa e Dinopédia'],['R','trocar a flecha ou o dardo'],['Q','chamar os animais'],['G, T, H, V','perto do seu animal: carinho, alimentar, apito e ver'],['B','bater em quem dorme'],['Z','descansar'],['R, G, V, B, X','construindo: girar, encaixe, fixar, fazer mais e sair']],
+
+ passo(dt){if(!ML.liga()){if(ML.on)ML.solta(0);ML.mostra(0);return}ML.md=Math.max(0,ML.md-dt);const t=(ML.on||ML.quer||ML.re||ML.av||ML.ajuda||!ML.okd)?ML.tela(1):1;
+  if(t){if(ML.on)ML.solta(1);ML.mostra(0);return}
+  if(!ML.on){if(ML.quer&&!ML.esp&&document.hasFocus())ML.prende();else if(ML.re&&performance.now()>ML.re){ML.re=0;if(!ML.e&&!ML.bt)ML.prende()}}
+  else{if(ML.tiro&&MIRA.on&&MIRA.pronta()){ML.tiro=0;MIRA.cima()}else if(ML.tiro&&!MIRA.on)ML.tiro=0;
+    if(ML.d&&!MIRA.on&&!BU.p&&!PL.use&&!GH.id&&!GH.ed&&MIRA.pode()&&MIRA.muni()&&G.p.en>=3)MIRA.abre('r');
+   if(GH.id&&!ML.gh)once('ml41_obra','O clique põe a peça, o botão direito gira e X sai.','martelo');ML.gh=GH.id}
+  if(ML.av>0)ML.av=Math.max(0,ML.av-dt);if(ML.ajuda>0)ML.ajuda=Math.max(0,ML.ajuda-dt);
+
+  if(!ML.on&&!ML.okd&&FORA&&!ML.nao&&ML.aT<14){ML.aT+=dt;return ML.mostra(1)}
+  ML.mostra(ML.on?ML.ajuda>0?2:0:ML.av>0?1:0)},
+ mostra(k){if(k===ML._m&&(!k||ML.el&&ML.el.isConnected))return;ML._m=k;if(ML.el)ML.el.className=k===2?'aj_':'';if(!k){if(ML.el)ML.el.hidden=true;return}const h=UI.els.hud;if(!h){ML._m=0;return}if(!ML.el||!ML.el.isConnected){ML.el=el('<div id="ml41a" role="status"></div>');h.append(ML.el)}ML.el.hidden=false;ML.el.className=k===2?'aj_':'';
+  ML.el.innerHTML=k===1?'<p>Clique na cena para girar a câmera com o mouse</p>':'<p>Mova o mouse para olhar</p><ul><li><b>Botão esquerdo</b>usar, bater e atirar</li><li><b>Botão direito</b>mirar</li><li><b>Roda</b>trocar o item da mão</li><li><b>Esc</b>soltar o ponteiro</li></ul><small>Todas as teclas estão em Opções.</small>'}};
+if(ML.pc){
+{const s=document.createElement('style'),B=(q,t)=>`html.ml41 ${q}:before{content:'${t}'}`;s.textContent=`
+#ml41a{position:absolute;left:50%;bottom:calc(9.6rem + var(--sb));transform:translateX(-50%);z-index:4;pointer-events:none;padding:.9rem 1.6rem;border-radius:.7rem;background:rgba(44,30,19,.88);box-shadow:inset 0 0 0 .12rem #e9cf9a;color:#fbf0d4;text-align:center;font:max(14px,1.35rem)/1.35 T}#ml41a.aj_{left:auto;right:calc(1.4rem + var(--sr));bottom:auto;top:52%;transform:translateY(-50%)}#ml41a[hidden]{display:none!important}#ml41a p{margin:0;font:max(15px,1.55rem)/1.2 B;white-space:nowrap}#ml41a ul{list-style:none;margin:.7rem 0 .6rem;padding:0;display:grid;gap:.35rem;text-align:left}#ml41a li{display:flex;gap:.9rem;white-space:nowrap}#ml41a li b{font:inherit;font-weight:400;color:#f6d480;min-width:9.5em}#ml41a small{font:max(12.5px,1.2rem)/1.2 T;opacity:.85}
+#hud:is(.off,.mira) #ml41a{display:none!important}
+html.ml41 :is(.hr_,#bp .bk1 button,#pad button.cx,#alm button.dm40_):before{position:absolute;left:-.3rem;top:-.4rem;min-width:max(1.7rem,17px);height:max(1.7rem,17px);padding:0 .25rem;box-sizing:border-box;border-radius:.35rem;background:#fff3da;color:#3a2614;font:max(11.5px,1.15rem)/max(1.7rem,17px) B;text-align:center;box-shadow:0 1px 3px #0008;pointer-events:none;z-index:2}
+html.ml41 :is(#bp .bk1 button,#alm button.dm40_){position:relative}
+${B('.hr_[data-k=carinho]','G')}${B('.hr_[data-k=alim]','T')}${B('.hr_[data-k=apito]','H')}${B('.hr_[data-k=montar]','E')}${B('.hr_[data-k=ver]','V')}${B('#alm button.dm40_','B')}
+${B('#bp button[data-k=ima]','G')}${B('#bp button[data-k=mais]','B')}${B('#bp button[data-k=sair]','X')}${B('#bp button[data-k=girar]','R')}${B('#bp button[data-k=cons]','B')}${B('#bp button[data-k=desm]','V')}${B('#pad button.cx','V')}
+.ml41k summary{cursor:pointer;padding:.6rem 0}.ml41k dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1.4rem;margin:.4rem 0 0}.ml41k dt{color:#f6d480;white-space:nowrap}.ml41k dd{margin:0}`;document.head.append(s)}
+
+{const o=buildInput;buildInput=function(){o();const c=$('#c');document.addEventListener('pointerlockchange',ML.mudou);document.addEventListener('pointerlockerror',()=>ML.falha&&ML.falha());
+ for(const n of ['pointerdown','pointermove','pointerup'])addEventListener(n,e=>{if(ML.on&&e.pointerType==='mouse'&&e.isTrusted)e.stopImmediatePropagation()},true);
+
+ c.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||!e.isTrusted||ML.on)return;ML.pid=e.pointerId;ML.bt=1;if(ML.liga()&&!ML.tela())ML.prende()});addEventListener('mouseup',()=>{ML.bt=0},true);
+ addEventListener('mousemove',e=>{if(!ML.on)return;const x=e.movementX||0,y=e.movementY||0,t=performance.now(),L=Math.max(400,(t-ML.mt)*12);ML.mt=t; if(ML.pula&&t-ML.lt<60&&Math.abs(x)+Math.abs(y)>80){ML.pula=0;return}ML.pula=0;if(Math.abs(x)>L||Math.abs(y)>L)return;ML.x+=x;ML.y+=y},true);
+ addEventListener('mousedown',e=>{if(!ML.on)return;e.preventDefault();e.stopPropagation();if(!ML.tela())ML.baixo(e.button)},true);addEventListener('mouseup',e=>{if(ML.on)ML.cima(e.button)},true);
+ addEventListener('wheel',e=>{if(!ML.on)return;e.preventDefault();if(ML.tela()||MIRA.on)return;const t=performance.now(),d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?300:1);if(t-ML.rt>220||d*ML.rl<0)ML.rl=0;ML.rl+=d;ML.rt=t;if(Math.abs(ML.rl)<40||t-(ML.ru||0)<70)return;const s=ML.rl>0?1:-1;ML.rl=0;ML.ru=t;if(GH.id)bldKey(s>0?'baixo':'cima');else if(!GH.ed)ML.roda(s)},{capture:true,passive:false});
+ addEventListener('keydown',e=>{if(e.code==='Escape'&&(ML.on||performance.now()-ML.escT<250&&!ML.tela())){ e.preventDefault();e.stopImmediatePropagation();if(ML.on){ML.solta(0);ML.escT=performance.now();ML.av=5}return}
+  if(ML.on&&e.code==='Tab')e.preventDefault();if(e.repeat||!e.isTrusted||e.ctrlKey||e.metaKey||e.altKey||!ML.liga()||ML.tela()||/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName))return;if(MIRA.on&&e.code!=='KeyX')return;if(!MIRA.on&&ML.tecla(e.code)&&e.code!=='KeyC')SFX.init()},true);
+ addEventListener('blur',()=>{ML.larga();if(!document.hasFocus())ML.quer=0});
+  const r=UI.stickReset;UI.stickReset=()=>{r();ML.larga()}}}
+{const o=stepCam;stepCam=function(dt){ML.aplica();o(dt)}}
+{const o=step;step=function(dt){ML.aplica();o(dt)}}
+{const o=stepUI;stepUI=function(dt){o(dt);ML.passo(dt)}}
+
+{const o=NV.calc;NV.calc=function(...a){if(!ML.on)return o.apply(this,a);const l=IN.look;IN.look=ML.md>0?1:0;try{return o.apply(this,a)}finally{IN.look=l}}}
+{const o=VOO.mira;VOO.mira=function(mv){if(!ML.on)return o.call(this,mv);const l=IN.look;IN.look=ML.md>0?1:0;try{return o.call(this,mv)}finally{IN.look=l}}}
+
+{const h=HN_.find(h=>h[0]==='mover');if(h){const t=h[2];Object.defineProperty(h,2,{get:()=>ML.liga()?`Use W, A, S e D para andar, e Shift para correr. ${ML.on?'Mova o mouse':'Arraste com o mouse'} para olhar.`:t})}}
+
+{const o=PAN.opc;PAN.opc=function(p,...a){o.call(PAN,p,...a);const lg=CFG.ml!==0,w=el(`<div class="ml41o"><h3>Câmera com o mouse</h3><p class="mut">${ML.nao?'Neste endereço, o navegador não deixa prender o ponteiro. Aqui, arraste para girar.':'Mover o mouse gira a câmera. Clique na cena para começar e use Esc para soltar o ponteiro.'}</p><div class="sg" style="margin:.5rem 0 1rem"><button class="${lg?'on':''}">Ligada</button><button class="${lg?'':'on'}">Desligada</button></div><p class="mut">Sensibilidade do mouse</p><input type="range" min="30" max="300" step="5" value="${Math.round((CFG.mls||1)*100)}" aria-label="Sensibilidade do mouse"><details class="ml41k mut"><summary>Mouse e teclado</summary><dl>${ML.LT.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></details></div>`);
+ const [a1,b1]=w.querySelectorAll('button'),r=$('input',w);const f=v=>()=>{SFX.play('ui');CFG.ml=v;saveCfg();if(!v)ML.quer=0;drawPan()};a1.onclick=f(1);b1.onclick=f(0);r.oninput=()=>{CFG.mls=r.value/100;saveCfg()};
+ const s=p.querySelector('input[aria-label="Sensibilidade"]');s?s.after(w):p.append(w)}}
+}
 
 
 
